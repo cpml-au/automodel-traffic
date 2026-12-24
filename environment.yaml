@@ -19,4 +19,5 @@ dependencies:
       - black
       - flake8
       - pygmsh
-      - jax[cpu]
+      - jax[cpu]==0.11.1
+      - jaxlib==0.11.1

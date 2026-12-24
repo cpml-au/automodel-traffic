@@ -263,6 +263,9 @@ Edit `multiplier` in [`automodel/template.py`](automodel/template.py) to
 define $`g(\rho; c)`$. The solver uses $`q(\rho) g(\rho; c)`$ at each time
 step. The function takes a DCTKit primal 0-cochain and a parameter vector
 and returns a dimensionless primal 0-cochain on the same mesh.
+Whenever you change `multiplier`, update `EXPRESSION` to match the
+multiplier alone, for example `"exp(slope * rho)"`. The template parses
+this string and counts the nodes in its expression tree for model selection.
 
 Run one candidate at a time. The template fits its correction coefficients
 on training samples 0–63 using the baseline's screening method and adjoint
@@ -294,10 +297,10 @@ fitting. For the example, zero recovers the classical baseline.
 python automodel/template.py --baseline greenshields --parameters 0.0
 ```
 
-After selecting a structure, put its multiplier, bounds and spatial setting
-in the template and run `--final` once. This refits the correction on the
-combined training and validation interval (0–107), then scores the refitted
-coefficients on test samples 108–179.
+Set `multiplier`, `EXPRESSION`, `BOUNDS` and `SPATIAL` for the selected
+structure and run `--final` once. This refits the correction on the combined
+training and validation interval (0–107), then scores the refitted coefficients
+on test samples 108–179.
 
 ```bash
 python automodel/template.py --baseline greenshields --final
