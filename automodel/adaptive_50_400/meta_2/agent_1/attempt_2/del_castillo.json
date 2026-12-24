@@ -1,0 +1,76 @@
+{
+  "model": "automodel/adaptive_50_400/meta_2/agent_1/attempt_2/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "pointwise",
+  "expression": "exp(a * maximum(0.25 - rho, 0) ** 3)",
+  "tree_nodes": 10,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    27.195049716372054
+  ],
+  "train": 6.862699272246564,
+  "validation": 6.289730686033281,
+  "rho_error": 0.2321304948734795,
+  "velocity_error": 0.2681604875265167,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.1550195370230892,
+      "velocity_error": 0.22055497969648633,
+      "error": 3.6337777963885207
+    },
+    "75-85": {
+      "rho_error": 0.19483484774812826,
+      "velocity_error": 0.2596243241605742,
+      "error": 5.268270379643561
+    },
+    "86-96": {
+      "rho_error": 0.21454146437014934,
+      "velocity_error": 0.24790967177806658,
+      "error": 5.374362264759839
+    },
+    "97-107": {
+      "rho_error": 0.32790021639341543,
+      "velocity_error": 0.33186095605837007,
+      "error": 10.882512303341205
+    }
+  },
+  "seconds": 25.29064936900977,
+  "peak_rss_mib": 1080.3984375,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 4 starts from 1025 points in 19.63896593597019 s",
+    "Start 604: 6.862699459176194 -> 6.862699459176199, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 119: 6.951468817683237 -> 6.862699273483106, 8 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 164: 6.902205138926563 -> 6.862699273586216, 8 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 780: 6.885125634260052 -> 6.862699272246559, 8 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [27.195049716372054]",
+    "train E_data = 6.862699272",
+    "Validation 64-74 E_data = 3.633777796",
+    "Validation 75-85 E_data = 5.268270380",
+    "Validation 86-96 E_data = 5.374362265",
+    "Validation 97-107 E_data = 10.882512303",
+    "del_castillo (validation)",
+    "E_rho = 0.232130  E_v = 0.268160  E_data = 6.289730686"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        27.195049716372054
+      ],
+      "loss": 6.862699272246559,
+      "hit": false
+    }
+  ]
+}

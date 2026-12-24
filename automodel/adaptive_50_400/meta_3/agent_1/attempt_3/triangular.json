@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_3/agent_1/attempt_3/model.py",
+  "baseline": "triangular",
+  "family": "pointwise",
+  "expression": "1 - brake * arctan((maximum(rho - 0.47, 0) / 0.035) ** 2)",
+  "tree_nodes": 14,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    0.6606387062767991
+  ],
+  "train": 8.997569375998063,
+  "validation": 6.305536029522502,
+  "rho_error": 0.23951154821519136,
+  "velocity_error": 0.2621925606534482,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.1715064097863914,
+      "velocity_error": 0.2087596752401861,
+      "error": 3.649752530210279
+    },
+    "75-85": {
+      "rho_error": 0.23724035785367933,
+      "velocity_error": 0.29655505931351683,
+      "error": 7.211394529949265
+    },
+    "86-96": {
+      "rho_error": 0.214085805638227,
+      "velocity_error": 0.26371410000924134,
+      "error": 5.768892935972643
+    },
+    "97-107": {
+      "rho_error": 0.31294242081511353,
+      "velocity_error": 0.27186232488804485,
+      "error": 8.592104121957822
+    }
+  },
+  "seconds": 9.709255471010692,
+  "peak_rss_mib": 659.23828125,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 0.44147909595631063 s",
+    "Start 559: 8.997570228324525 -> 8.997569375998058, 65 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [0.6606387062767991]",
+    "train E_data = 8.997569376",
+    "Validation 64-74 E_data = 3.649752530",
+    "Validation 75-85 E_data = 7.211394530",
+    "Validation 86-96 E_data = 5.768892936",
+    "Validation 97-107 E_data = 8.592104122",
+    "triangular (validation)",
+    "E_rho = 0.239512  E_v = 0.262193  E_data = 6.305536030"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        0.6606387062767991
+      ],
+      "loss": 8.997569375998058,
+      "hit": false
+    }
+  ]
+}

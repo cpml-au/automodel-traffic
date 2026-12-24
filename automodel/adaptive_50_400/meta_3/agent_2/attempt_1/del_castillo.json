@@ -1,0 +1,81 @@
+{
+  "model": "automodel/adaptive_50_400/meta_3/agent_2/attempt_1/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "average",
+  "expression": "exp((a + b * ahead(rho)) * (sqrt(triangular_ahead(rho ** 2,3)) - rho))",
+  "tree_nodes": 16,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0,
+      -50.0
+    ],
+    [
+      50.0,
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 2,
+  "parameters": [
+    2.5972174842463427,
+    -33.47680452473016
+  ],
+  "train": 6.046068647266291,
+  "validation": 4.736294335260712,
+  "rho_error": 0.22155162259680683,
+  "velocity_error": 0.21363699405752815,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.1611808239860366,
+      "velocity_error": 0.18482279873790136,
+      "error": 3.006936247706425
+    },
+    "75-85": {
+      "rho_error": 0.16894811056129488,
+      "velocity_error": 0.21603830519780917,
+      "error": 3.760800668748663
+    },
+    "86-96": {
+      "rho_error": 0.18500315996500855,
+      "velocity_error": 0.1747548450046951,
+      "error": 3.2382712524826776
+    },
+    "97-107": {
+      "rho_error": 0.328011576961887,
+      "velocity_error": 0.2668178944918757,
+      "error": 8.939169172105082
+    }
+  },
+  "seconds": 307.3478523269878,
+  "peak_rss_mib": 684.3828125,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 5 starts from 1025 points in 4.7427319990238175 s",
+    "Start 965: 6.047412250739667 -> 6.046068647266283, 8 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 766: 6.199234099043408 -> 6.046068648794854, 10 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 812: 6.585900050914714 -> 6.046068647411958, 16 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 696: 6.9553436091406855 -> 6.046068648197438, 26 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 50: 7.652320598457135 -> 7.5317431583644705, 140 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [2.5972174842463427, -33.47680452473016]",
+    "train E_data = 6.046068647",
+    "Validation 64-74 E_data = 3.006936248",
+    "Validation 75-85 E_data = 3.760800669",
+    "Validation 86-96 E_data = 3.238271252",
+    "Validation 97-107 E_data = 8.939169172",
+    "del_castillo (validation)",
+    "E_rho = 0.221552  E_v = 0.213637  E_data = 4.736294335"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        2.5972174842463427,
+        -33.47680452473016
+      ],
+      "loss": 6.046068647266283,
+      "hit": false
+    }
+  ]
+}

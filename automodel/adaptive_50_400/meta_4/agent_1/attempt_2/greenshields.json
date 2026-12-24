@@ -1,0 +1,76 @@
+{
+  "model": "automodel/adaptive_50_400/meta_4/agent_1/attempt_2/model.py",
+  "baseline": "greenshields",
+  "family": "pointwise",
+  "expression": "1 + curvature * (rho - 0.30) ** 2",
+  "tree_nodes": 9,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    2.2142077822716857
+  ],
+  "train": 6.786419344396359,
+  "validation": 7.073150665741758,
+  "rho_error": 0.23896253573154905,
+  "velocity_error": 0.2904477919206536,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.15036577870175247,
+      "velocity_error": 0.20881617083793672,
+      "error": 3.310703030400138
+    },
+    "75-85": {
+      "rho_error": 0.2096761617378929,
+      "velocity_error": 0.29032419228698475,
+      "error": 6.412611471411256
+    },
+    "86-96": {
+      "rho_error": 0.23304857733869636,
+      "velocity_error": 0.29036193463037085,
+      "error": 6.931084624094104
+    },
+    "97-107": {
+      "rho_error": 0.3279127541400268,
+      "velocity_error": 0.3538888192830242,
+      "error": 11.638203537061532
+    }
+  },
+  "seconds": 6.431576278002467,
+  "peak_rss_mib": 929.21875,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 4 starts from 1025 points in 1.2775884289876558 s",
+    "Start 901: 6.786442308478112 -> 6.786419344396354, 6 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 197: 24.848854402174762 -> 6.786419344396643, 11 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 782: 90.39326230890471 -> 6.786419344397382, 13 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 555: 47.83935171066832 -> 6.786419344397693, 16 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [2.2142077822716857]",
+    "train E_data = 6.786419344",
+    "Validation 64-74 E_data = 3.310703030",
+    "Validation 75-85 E_data = 6.412611471",
+    "Validation 86-96 E_data = 6.931084624",
+    "Validation 97-107 E_data = 11.638203537",
+    "greenshields (validation)",
+    "E_rho = 0.238963  E_v = 0.290448  E_data = 7.073150666"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        2.2142077822716857
+      ],
+      "loss": 6.786419344396354,
+      "hit": false
+    }
+  ]
+}

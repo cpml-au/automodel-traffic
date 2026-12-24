@@ -1,0 +1,48 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_2/attempt_1/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "average",
+  "expression": "exp(a * (mean_ahead(rho,3) - rho))",
+  "tree_nodes": 8,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    -3.433684804054226
+  ],
+  "calibration": 5.8768530918120225,
+  "test": 6.143203875632077,
+  "rho_error": 0.2442302589710495,
+  "velocity_error": 0.25142724219060997,
+  "seconds": 13.360121775069274,
+  "peak_rss_mib": 679.71875,
+  "log": [
+    "Correction bounds = [[-50.0], [50.0]]",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 5.184493392007425 s",
+    "Start 578: 5.877133414544243 -> 5.876853091812016, 5 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Coefficients = [-3.433684804054226], E_data = 5.876853092",
+    "Fitted coefficients = [-3.433684804054226]",
+    "calibration E_data = 5.876853092",
+    "del_castillo (test)",
+    "E_rho = 0.244230  E_v = 0.251427  E_data = 6.143203876"
+  ],
+  "bound_history": [
+    {
+      "limit": 50.0,
+      "parameters": [
+        -3.433684804054226
+      ],
+      "loss": 5.876853091812016,
+      "hit": false
+    }
+  ]
+}

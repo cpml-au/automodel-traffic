@@ -1,0 +1,78 @@
+{
+  "model": "automodel/adaptive_50_400/meta_2/agent_3/attempt_2/model.py",
+  "baseline": "greenshields",
+  "family": "differential",
+  "expression": "1 + 0.5 * tanh(brake * (1 / (0.3 + ahead(rho)) - 1 / (0.3 + rho) + 0.5 * minimum(0, 1 / (0.3 + ahead(rho,2)) - 2 / (0.3 + ahead(rho)) + 1 / (0.3 + rho))))",
+  "tree_nodes": 44,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    0.8243386205875552
+  ],
+  "train": 6.738630405490448,
+  "validation": 5.99341183480303,
+  "rho_error": 0.2272729269877753,
+  "velocity_error": 0.2611804995677701,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.1604086515835702,
+      "velocity_error": 0.20864447394517854,
+      "error": 3.4631726005359758
+    },
+    "75-85": {
+      "rho_error": 0.22115362679839157,
+      "velocity_error": 0.2924863579454093,
+      "error": 6.722859811512618
+    },
+    "86-96": {
+      "rho_error": 0.2062699066906511,
+      "velocity_error": 0.25212964207000654,
+      "error": 5.3058315408259755
+    },
+    "97-107": {
+      "rho_error": 0.29903979135100267,
+      "velocity_error": 0.28321523778832924,
+      "error": 8.481783386337554
+    }
+  },
+  "seconds": 55.586321121954825,
+  "peak_rss_mib": 623.75390625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 6 starts from 1025 points in 9.043101426039357 s",
+    "Start 197: 11.53091304006087 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 669: 52.26969031370714 -> 52.26969031370714, 32 evaluations, ABNORMAL: ",
+    "Start 255: 53.80260672167889 -> 53.80260672167889, 18 evaluations, ABNORMAL: ",
+    "Start 995: 126.48481797634987 -> 59.07103450699861, 23 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 171: 6.738651976837081 -> 6.738630405490438, 18 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 230: 29.424224373548018 -> 29.424224373548018, 37 evaluations, ABNORMAL: ",
+    "Fitted coefficients = [0.8243386205875552]",
+    "train E_data = 6.738630405",
+    "Validation 64-74 E_data = 3.463172601",
+    "Validation 75-85 E_data = 6.722859812",
+    "Validation 86-96 E_data = 5.305831541",
+    "Validation 97-107 E_data = 8.481783386",
+    "greenshields (validation)",
+    "E_rho = 0.227273  E_v = 0.261180  E_data = 5.993411835"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        0.8243386205875552
+      ],
+      "loss": 6.738630405490438,
+      "hit": false
+    }
+  ]
+}

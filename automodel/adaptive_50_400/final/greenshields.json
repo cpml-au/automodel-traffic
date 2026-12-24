@@ -1,0 +1,52 @@
+{
+  "model": "automodel/adaptive_50_400/meta_5/agent_3/attempt_3/model.py",
+  "baseline": "greenshields",
+  "family": "combination",
+  "expression": "1.5 - 0.5 * exp(tanh(brake * (1 + 48 * rho ** 2 / (1 + 144 * rho ** 4)) * (1.5 * (ahead(rho) ** 2 - rho ** 2) - 0.5 * (ahead(rho,2) ** 2 - ahead(rho) ** 2)) / (1 + 16 * (rho ** 2 - behind(rho) ** 2) ** 2)))",
+  "tree_nodes": 62,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    4.189172340450321
+  ],
+  "calibration": 5.617440006057555,
+  "test": 6.932171114636546,
+  "rho_error": 0.2507417540447179,
+  "velocity_error": 0.27526713401949954,
+  "seconds": 74.59447205299512,
+  "peak_rss_mib": 730.62890625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 6 starts from 1025 points in 15.841997183044441 s",
+    "Start 123: 44.84902141892609 -> 44.84902141892609, 4 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 44: 20.254257559774366 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 10: 47.37254565508559 -> 47.37254565508559, 7 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 67: 55.815816423471354 -> 55.815816423471354, 9 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 703: 47.13869596903205 -> 47.13869596903205, 21 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 1: 5.617501897737093 -> 5.617440006057546, 17 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [4.189172340450321]",
+    "calibration E_data = 5.617440006",
+    "greenshields (test)",
+    "E_rho = 0.250742  E_v = 0.275267  E_data = 6.932171115"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        4.189172340450321
+      ],
+      "loss": 5.617440006057546,
+      "hit": false
+    }
+  ]
+}

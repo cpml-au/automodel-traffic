@@ -1,0 +1,51 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_3/attempt_2/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "differential",
+  "expression": "exp(rise * maximum(ahead(rho) - rho, 0) + fall * minimum(ahead(rho) - rho, 0))",
+  "tree_nodes": 18,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0,
+      -50.0
+    ],
+    [
+      50.0,
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 2,
+  "eligible": false,
+  "reason": "training replay mismatch",
+  "parameters": [
+    -12.249617336444741,
+    2.508402726636422
+  ],
+  "optimizer_loss": 6.293498667792474,
+  "train": 6.288852333611524,
+  "seconds": 114.57673537300434,
+  "peak_rss_mib": 619.83203125,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 5 starts from 1025 points in 8.751379185996484 s",
+    "Start 311: 17.059907901924547 -> 17.059907901924547, 5 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 532: 7.177372405232915 -> 6.410632068616224, 16 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 71: 19.350010942508884 -> 19.350010942508884, 28 evaluations, ABNORMAL: ",
+    "Start 43: 6.3057899630059655 -> 6.293498667792474, 39 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 398: 10.703020667200937 -> 8.073645564434107, 93 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -12.249617336444741,
+        2.508402726636422
+      ],
+      "loss": 6.293498667792474,
+      "hit": false
+    }
+  ]
+}

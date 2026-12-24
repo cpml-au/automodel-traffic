@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_2/attempt_1/model.py",
+  "baseline": "greenshields",
+  "family": "average",
+  "expression": "exp(a * (rho - (2 * ahead(rho) + ahead(rho,2)) / 3))",
+  "tree_nodes": 15,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    2.2367122098621306
+  ],
+  "train": 6.547795133124551,
+  "validation": 5.318173403481127,
+  "rho_error": 0.22711997906874956,
+  "velocity_error": 0.23405124049539516,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16849702662969088,
+      "velocity_error": 0.17866800262461446,
+      "error": 3.0156751572458
+    },
+    "75-85": {
+      "rho_error": 0.21442382893994813,
+      "velocity_error": 0.2645711702381144,
+      "error": 5.798774126921671
+    },
+    "86-96": {
+      "rho_error": 0.19319788710786512,
+      "velocity_error": 0.2072232860679234,
+      "error": 4.013345693586591
+    },
+    "97-107": {
+      "rho_error": 0.30763564420511913,
+      "velocity_error": 0.27250373050274057,
+      "error": 8.444898636170445
+    }
+  },
+  "seconds": 11.89126004098216,
+  "peak_rss_mib": 624.12109375,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 2.9558333230088465 s",
+    "Start 364: 6.547809409356022 -> 6.547795133124544, 9 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [2.2367122098621306]",
+    "train E_data = 6.547795133",
+    "Validation 64-74 E_data = 3.015675157",
+    "Validation 75-85 E_data = 5.798774127",
+    "Validation 86-96 E_data = 4.013345694",
+    "Validation 97-107 E_data = 8.444898636",
+    "greenshields (validation)",
+    "E_rho = 0.227120  E_v = 0.234051  E_data = 5.318173403"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        2.2367122098621306
+      ],
+      "loss": 6.547795133124544,
+      "hit": false
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_4/agent_3/attempt_1/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "differential",
+  "expression": "exp(slope * (ahead(rho,2)**2 - rho**2) * (1 + tanh(15 * (ahead(rho) - rho) + 5 * (ahead(rho,2) - ahead(rho)))))",
+  "tree_nodes": 31,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    -7.752982286295565
+  ],
+  "train": 6.3563255420812785,
+  "validation": 4.773032695028133,
+  "rho_error": 0.21443231353684808,
+  "velocity_error": 0.22243973748365545,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.15558962998891723,
+      "velocity_error": 0.19691635709858019,
+      "error": 3.1492092326531864
+    },
+    "75-85": {
+      "rho_error": 0.1723508583929547,
+      "velocity_error": 0.23312180601559276,
+      "error": 4.202529741437999
+    },
+    "86-96": {
+      "rho_error": 0.18102112139902943,
+      "velocity_error": 0.19859682541782037,
+      "error": 3.610467272929918
+    },
+    "97-107": {
+      "rho_error": 0.311838532919878,
+      "velocity_error": 0.2556466703248974,
+      "error": 8.129924533091431
+    }
+  },
+  "seconds": 16.81124299496878,
+  "peak_rss_mib": 668.8046875,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 8.532810535980389 s",
+    "Start 390: 6.356326424910241 -> 6.356325542081274, 3 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [-7.752982286295565]",
+    "train E_data = 6.356325542",
+    "Validation 64-74 E_data = 3.149209233",
+    "Validation 75-85 E_data = 4.202529741",
+    "Validation 86-96 E_data = 3.610467273",
+    "Validation 97-107 E_data = 8.129924533",
+    "del_castillo (validation)",
+    "E_rho = 0.214432  E_v = 0.222440  E_data = 4.773032695"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -7.752982286295565
+      ],
+      "loss": 6.356325542081274,
+      "hit": false
+    }
+  ]
+}

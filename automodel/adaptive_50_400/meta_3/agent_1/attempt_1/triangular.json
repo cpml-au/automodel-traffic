@@ -1,0 +1,76 @@
+{
+  "model": "automodel/adaptive_50_400/meta_3/agent_1/attempt_1/model.py",
+  "baseline": "triangular",
+  "family": "pointwise",
+  "expression": "exp(slope * maximum(rho - 0.45, 0))",
+  "tree_nodes": 8,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    -12.241292658688849
+  ],
+  "train": 9.003471945807359,
+  "validation": 6.394228452453655,
+  "rho_error": 0.23896350792435037,
+  "velocity_error": 0.2660470088716692,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.1715064097863914,
+      "velocity_error": 0.2087596752401861,
+      "error": 3.649752530210279
+    },
+    "75-85": {
+      "rho_error": 0.23899523111303989,
+      "velocity_error": 0.3051403732363396,
+      "error": 7.511468393679399
+    },
+    "86-96": {
+      "rho_error": 0.21623494651690714,
+      "velocity_error": 0.2739502926075597,
+      "error": 6.090315745746863
+    },
+    "97-107": {
+      "rho_error": 0.30842099683757207,
+      "velocity_error": 0.26717790236709316,
+      "error": 8.32537714017808
+    }
+  },
+  "seconds": 16.334721221006475,
+  "peak_rss_mib": 869.31640625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 4 starts from 1025 points in 3.0989888780168258 s",
+    "Start 699: 9.003471945807352 -> 9.003471945807352, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 244: 9.006299955941552 -> 9.003472001877661, 6 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 383: 9.004959234893862 -> 9.004954471620758, 117 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 73: 9.009539409355998 -> 9.004954471837207, 115 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [-12.241292658688849]",
+    "train E_data = 9.003471946",
+    "Validation 64-74 E_data = 3.649752530",
+    "Validation 75-85 E_data = 7.511468394",
+    "Validation 86-96 E_data = 6.090315746",
+    "Validation 97-107 E_data = 8.325377140",
+    "triangular (validation)",
+    "E_rho = 0.238964  E_v = 0.266047  E_data = 6.394228452"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -12.241292658688849
+      ],
+      "loss": 9.003471945807352,
+      "hit": false
+    }
+  ]
+}

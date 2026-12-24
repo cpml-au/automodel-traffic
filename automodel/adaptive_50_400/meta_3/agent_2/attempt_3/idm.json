@@ -1,0 +1,77 @@
+{
+  "model": "automodel/adaptive_50_400/meta_3/agent_2/attempt_3/model.py",
+  "baseline": "idm",
+  "family": "average",
+  "expression": "exp(tanh(a * (atan(2 * rho) - (3 * atan(2 * ahead(rho)) + 2 * atan(2 * ahead(rho,2)) + atan(2 * ahead(rho,3))) / 6)))",
+  "tree_nodes": 34,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    0.9309004401253863
+  ],
+  "train": 6.533605980686843,
+  "validation": 4.896142844681632,
+  "rho_error": 0.22455698821276462,
+  "velocity_error": 0.2179381011627957,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16541406390838392,
+      "velocity_error": 0.21268103989677567,
+      "error": 3.629751863513041
+    },
+    "75-85": {
+      "rho_error": 0.16788558921700925,
+      "velocity_error": 0.18930717733168853,
+      "error": 3.201138922801687
+    },
+    "86-96": {
+      "rho_error": 0.20135795712331708,
+      "velocity_error": 0.19659736540814188,
+      "error": 3.9597775491149028
+    },
+    "97-107": {
+      "rho_error": 0.3249783890021703,
+      "velocity_error": 0.2650794362969186,
+      "error": 8.793903043296902
+    }
+  },
+  "seconds": 50.524769156007096,
+  "peak_rss_mib": 690.3046875,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 5 starts from 1025 points in 33.176452710002195 s",
+    "Start 81: 86.87905252130413 -> 86.87905252130413, 6 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 757: 104.53174802032446 -> 104.3654193141397, 30 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 883: 426.2907200532423 -> 48.71291932418951, 38 evaluations, ABNORMAL: ",
+    "Start 338: 229.53233843522906 -> 229.0491274782402, 78 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 577: 6.5337075904169835 -> 6.533605980686841, 5 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [0.9309004401253863]",
+    "train E_data = 6.533605981",
+    "Validation 64-74 E_data = 3.629751864",
+    "Validation 75-85 E_data = 3.201138923",
+    "Validation 86-96 E_data = 3.959777549",
+    "Validation 97-107 E_data = 8.793903043",
+    "idm (validation)",
+    "E_rho = 0.224557  E_v = 0.217938  E_data = 4.896142845"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        0.9309004401253863
+      ],
+      "loss": 6.533605980686841,
+      "hit": false
+    }
+  ]
+}

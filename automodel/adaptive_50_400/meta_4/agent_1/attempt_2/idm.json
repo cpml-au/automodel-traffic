@@ -1,0 +1,74 @@
+{
+  "model": "automodel/adaptive_50_400/meta_4/agent_1/attempt_2/model.py",
+  "baseline": "idm",
+  "family": "pointwise",
+  "expression": "1 + curvature * (rho - 0.30) ** 2",
+  "tree_nodes": 9,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    -1.3950231522528607
+  ],
+  "train": 6.518003982671175,
+  "validation": 5.994014669597842,
+  "rho_error": 0.2467271064765587,
+  "velocity_error": 0.24291156481662562,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.18206299822422387,
+      "velocity_error": 0.2152732874502733,
+      "error": 3.9744761806020863
+    },
+    "75-85": {
+      "rho_error": 0.19434945824070854,
+      "velocity_error": 0.21097384854477824,
+      "error": 4.114083834412597
+    },
+    "86-96": {
+      "rho_error": 0.24273617361997946,
+      "velocity_error": 0.2303617434833081,
+      "error": 5.599369142216912
+    },
+    "97-107": {
+      "rho_error": 0.33713137358700557,
+      "velocity_error": 0.3034881008648187,
+      "error": 10.288129521159775
+    }
+  },
+  "seconds": 85.52311739703873,
+  "peak_rss_mib": 971.453125,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 2 starts from 1025 points in 45.98228385398397 s",
+    "Start 525: 6.51950931087412 -> 6.518004013570485, 103 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 376: 30.65746061607644 -> 6.518003982671165, 106 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [-1.3950231522528607]",
+    "train E_data = 6.518003983",
+    "Validation 64-74 E_data = 3.974476181",
+    "Validation 75-85 E_data = 4.114083834",
+    "Validation 86-96 E_data = 5.599369142",
+    "Validation 97-107 E_data = 10.288129521",
+    "idm (validation)",
+    "E_rho = 0.246727  E_v = 0.242912  E_data = 5.994014670"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -1.3950231522528607
+      ],
+      "loss": 6.518003982671165,
+      "hit": false
+    }
+  ]
+}

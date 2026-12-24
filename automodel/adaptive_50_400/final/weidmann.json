@@ -1,0 +1,49 @@
+{
+  "model": "automodel/adaptive_50_400/meta_5/agent_3/attempt_3/model.py",
+  "baseline": "weidmann",
+  "family": "combination",
+  "expression": "1.5 - 0.5 * exp(tanh(brake * (1 + 48 * rho ** 2 / (1 + 144 * rho ** 4)) * (1.5 * (ahead(rho) ** 2 - rho ** 2) - 0.5 * (ahead(rho,2) ** 2 - ahead(rho) ** 2)) / (1 + 16 * (rho ** 2 - behind(rho) ** 2) ** 2)))",
+  "tree_nodes": 62,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    4.211615627112492
+  ],
+  "calibration": 5.7086049736577475,
+  "test": 7.033637895648664,
+  "rho_error": 0.25095256139176086,
+  "velocity_error": 0.2787392506337918,
+  "seconds": 202.51818424405064,
+  "peak_rss_mib": 728.203125,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: DE + adjoint L-BFGS-B",
+    "Selected 3 starts from 1025 points in 51.17449287197087 s",
+    "Start 54: 20.372069813038625 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 1000: 5.708607378957238 -> 5.708604973657741, 23 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 178: 116.1886336032833 -> 5.708604973659843, 37 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [4.211615627112492]",
+    "calibration E_data = 5.708604974",
+    "weidmann (test)",
+    "E_rho = 0.250953  E_v = 0.278739  E_data = 7.033637896"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        4.211615627112492
+      ],
+      "loss": 5.708604973657741,
+      "hit": false
+    }
+  ]
+}

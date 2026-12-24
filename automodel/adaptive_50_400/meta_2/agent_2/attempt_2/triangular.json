@@ -1,0 +1,77 @@
+{
+  "model": "automodel/adaptive_50_400/meta_2/agent_2/attempt_2/model.py",
+  "baseline": "triangular",
+  "family": "average",
+  "expression": "exp(tanh(a * log((0.5 + rho) / (((0.5 + ahead(rho)) ** 4 * (0.5 + ahead(rho,2))) ** 0.2))))",
+  "tree_nodes": 23,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    5.098362701144096
+  ],
+  "train": 7.93702242465355,
+  "validation": 5.227436410540037,
+  "rho_error": 0.2284468487263365,
+  "velocity_error": 0.22882474848190498,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16222915449975556,
+      "velocity_error": 0.18759317138324857,
+      "error": 3.0754748259665217
+    },
+    "75-85": {
+      "rho_error": 0.21463395034359437,
+      "velocity_error": 0.2626182610090704,
+      "error": 5.751804182776237
+    },
+    "86-96": {
+      "rho_error": 0.19430929015093068,
+      "velocity_error": 0.2234799490551954,
+      "error": 4.384969393433565
+    },
+    "97-107": {
+      "rho_error": 0.31402184529617366,
+      "velocity_error": 0.23524503284121107,
+      "error": 7.697497239983825
+    }
+  },
+  "seconds": 154.85262803098885,
+  "peak_rss_mib": 706.91015625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 5 starts from 1025 points in 16.105266121972818 s",
+    "Start 350: 63.32465407626693 -> 60.90111303586212, 15 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 53: 45.473027368080295 -> 45.473027368080295, 7 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 501: 84.57478121903745 -> 83.5448049577704, 79 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 455: 65.16820517381228 -> 58.569722572219604, 390 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 178: 7.97045892782852 -> 7.937022424653548, 76 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [5.098362701144096]",
+    "train E_data = 7.937022425",
+    "Validation 64-74 E_data = 3.075474826",
+    "Validation 75-85 E_data = 5.751804183",
+    "Validation 86-96 E_data = 4.384969393",
+    "Validation 97-107 E_data = 7.697497240",
+    "triangular (validation)",
+    "E_rho = 0.228447  E_v = 0.228825  E_data = 5.227436411"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        5.098362701144096
+      ],
+      "loss": 7.937022424653548,
+      "hit": false
+    }
+  ]
+}

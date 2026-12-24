@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_5/agent_3/attempt_3/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "combination",
+  "expression": "exp(a * (ahead(rho,2)**2 - rho**2) * (1 + tanh(20 * rho**2) * tanh(10 * (ahead(rho,2) - rho))))",
+  "tree_nodes": 30,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    -9.019473835589238
+  ],
+  "train": 6.3461337110216105,
+  "validation": 4.620123235060987,
+  "rho_error": 0.21151525588331477,
+  "velocity_error": 0.2183203179501066,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.15497213547943425,
+      "velocity_error": 0.1990522787676921,
+      "error": 3.181908622883357
+    },
+    "75-85": {
+      "rho_error": 0.1687180368849974,
+      "velocity_error": 0.22877357273228643,
+      "error": 4.040156177551105
+    },
+    "86-96": {
+      "rho_error": 0.18040383152475636,
+      "velocity_error": 0.19603219749169312,
+      "error": 3.5487082441117423
+    },
+    "97-107": {
+      "rho_error": 0.30647533785174347,
+      "velocity_error": 0.24549392090765632,
+      "error": 7.709719895697746
+    }
+  },
+  "seconds": 25.006183049990796,
+  "peak_rss_mib": 668.609375,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 18.64664710900979 s",
+    "Start 107: 6.346133711021608 -> 6.346133711021608, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [-9.019473835589238]",
+    "train E_data = 6.346133711",
+    "Validation 64-74 E_data = 3.181908623",
+    "Validation 75-85 E_data = 4.040156178",
+    "Validation 86-96 E_data = 3.548708244",
+    "Validation 97-107 E_data = 7.709719896",
+    "del_castillo (validation)",
+    "E_rho = 0.211515  E_v = 0.218320  E_data = 4.620123235"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -9.019473835589238
+      ],
+      "loss": 6.346133711021608,
+      "hit": false
+    }
+  ]
+}

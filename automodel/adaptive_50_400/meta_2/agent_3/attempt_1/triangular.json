@@ -1,0 +1,48 @@
+{
+  "model": "automodel/adaptive_50_400/meta_2/agent_3/attempt_1/model.py",
+  "baseline": "triangular",
+  "family": "differential",
+  "expression": "1 - 0.5 * tanh(brake * (1.5 * (ahead(rho) ** 2 - rho ** 2) - 0.5 * (ahead(rho,2) ** 2 - ahead(rho) ** 2)))",
+  "tree_nodes": 30,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "eligible": false,
+  "reason": "training replay mismatch",
+  "parameters": [
+    15.590090806332952
+  ],
+  "optimizer_loss": 7.893899037453354,
+  "train": 7.893911525006067,
+  "seconds": 90.09247415297432,
+  "peak_rss_mib": 606.08984375,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 6 starts from 1025 points in 26.265349872992374 s",
+    "Start 985: 11.722815047747506 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 110: 13.921271181193198 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 779: 16.219921398237265 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 481: 14.491104986781442 -> 14.491104986781442, 5 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 986: 7.893899037453354 -> 7.893899037453354, 31 evaluations, ABNORMAL: ",
+    "Start 1020: 8.333768437074625 -> 8.329407202535819, 69 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        15.590090806332952
+      ],
+      "loss": 7.893899037453354,
+      "hit": false
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_3/attempt_1/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "differential",
+  "expression": "exp(slope * (ahead(rho) - rho))",
+  "tree_nodes": 7,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    -4.949903345790173
+  ],
+  "train": 6.41374440627812,
+  "validation": 5.1162646137243435,
+  "rho_error": 0.23512916998699607,
+  "velocity_error": 0.2168860661631198,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.17082788683907096,
+      "velocity_error": 0.17120013878212056,
+      "error": 2.924582722045989
+    },
+    "75-85": {
+      "rho_error": 0.1814705771903302,
+      "velocity_error": 0.19353902377619686,
+      "error": 3.5194462055017444
+    },
+    "86-96": {
+      "rho_error": 0.20520337642866315,
+      "velocity_error": 0.17576523556961665,
+      "error": 3.6500921866283234
+    },
+    "97-107": {
+      "rho_error": 0.341936753376523,
+      "velocity_error": 0.3008288608241391,
+      "error": 10.37093734072132
+    }
+  },
+  "seconds": 10.204665841010865,
+  "peak_rss_mib": 625.046875,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 4.484088591998443 s",
+    "Start 539: 6.413744408956639 -> 6.413744406278122, 2 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [-4.949903345790173]",
+    "train E_data = 6.413744406",
+    "Validation 64-74 E_data = 2.924582722",
+    "Validation 75-85 E_data = 3.519446206",
+    "Validation 86-96 E_data = 3.650092187",
+    "Validation 97-107 E_data = 10.370937341",
+    "del_castillo (validation)",
+    "E_rho = 0.235129  E_v = 0.216886  E_data = 5.116264614"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -4.949903345790173
+      ],
+      "loss": 6.413744406278122,
+      "hit": false
+    }
+  ]
+}

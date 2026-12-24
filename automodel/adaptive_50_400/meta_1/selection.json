@@ -1,0 +1,347 @@
+{
+  "greenshields": {
+    "round": 1,
+    "agent": 3,
+    "attempt": 1,
+    "model": "automodel/adaptive_50_400/meta_1/agent_3/attempt_1/model.py",
+    "baseline": "greenshields",
+    "family": "differential",
+    "expression": "1 - 0.5 * tanh(brake * (ahead(rho) ** 2 - rho ** 2))",
+    "tree_nodes": 15,
+    "feasible": true,
+    "bounds": [
+      [
+        -50.0
+      ],
+      [
+        50.0
+      ]
+    ],
+    "spatial": true,
+    "parameter_count": 1,
+    "parameters": [
+      28.229029422789896
+    ],
+    "train": 6.192415041583701,
+    "validation": 5.01690368526331,
+    "rho_error": 0.23420242475362438,
+    "velocity_error": 0.21327751392209426,
+    "windows": {
+      "64-74": {
+        "rho_error": 0.18098463272533102,
+        "velocity_error": 0.14864810581916194,
+        "error": 2.7425848323173865
+      },
+      "75-85": {
+        "rho_error": 0.190774581690072,
+        "velocity_error": 0.22255936232219084,
+        "error": 4.296380538814108
+      },
+      "86-96": {
+        "rho_error": 0.19186310617637106,
+        "velocity_error": 0.1599245928120585,
+        "error": 3.119366344887408
+      },
+      "97-107": {
+        "rho_error": 0.3368104410918967,
+        "velocity_error": 0.2911088924649482,
+        "error": 9.90928302503434
+      }
+    },
+    "seconds": 62.20422163099283,
+    "peak_rss_mib": 660.421875,
+    "bound_history": [
+      {
+        "limit": 50,
+        "parameters": [
+          28.229029422789896
+        ],
+        "loss": 6.192415041583698,
+        "hit": false
+      }
+    ],
+    "replay_validation": 5.01690368526331,
+    "baseline_windows": {
+      "64-74": 3.4094058252893444,
+      "75-85": 6.5540801264902315,
+      "86-96": 4.735142311565772,
+      "97-107": 9.173163372508776
+    }
+  },
+  "idm": {
+    "round": 1,
+    "agent": 2,
+    "attempt": 2,
+    "model": "automodel/adaptive_50_400/meta_1/agent_2/attempt_2/model.py",
+    "baseline": "idm",
+    "family": "average",
+    "expression": "((1 + rho) / sqrt((1 + ahead(rho)) * (1 + ahead(rho,2)))) ** a",
+    "tree_nodes": 17,
+    "feasible": true,
+    "bounds": [
+      [
+        -50.0
+      ],
+      [
+        50.0
+      ]
+    ],
+    "spatial": true,
+    "parameter_count": 1,
+    "parameters": [
+      2.245112162710473
+    ],
+    "train": 6.486380204084445,
+    "validation": 4.893533550393295,
+    "rho_error": 0.2240628991765313,
+    "velocity_error": 0.21832656324981042,
+    "windows": {
+      "64-74": {
+        "rho_error": 0.16372709340704264,
+        "velocity_error": 0.21360936246931658,
+        "error": 3.621776042503317
+      },
+      "75-85": {
+        "rho_error": 0.16585804892834677,
+        "velocity_error": 0.18892046864122147,
+        "error": 3.1599917932968307
+      },
+      "86-96": {
+        "rho_error": 0.19901760806851715,
+        "velocity_error": 0.1945443682324447,
+        "error": 3.8727759766137475
+      },
+      "97-107": {
+        "rho_error": 0.32694536136550323,
+        "velocity_error": 0.26739210621251747,
+        "error": 8.919590389159286
+      }
+    },
+    "seconds": 45.61634917202173,
+    "peak_rss_mib": 677.30078125,
+    "bound_history": [
+      {
+        "limit": 50,
+        "parameters": [
+          2.245112162710473
+        ],
+        "loss": 6.486380204084444,
+        "hit": false
+      }
+    ],
+    "replay_validation": 4.893533550393295,
+    "baseline_windows": {
+      "64-74": 3.706898407817057,
+      "75-85": 3.960460617513567,
+      "86-96": 4.551407509153842,
+      "97-107": 8.239595365108798
+    }
+  },
+  "weidmann": {
+    "round": 1,
+    "agent": 3,
+    "attempt": 1,
+    "model": "automodel/adaptive_50_400/meta_1/agent_3/attempt_1/model.py",
+    "baseline": "weidmann",
+    "family": "differential",
+    "expression": "1 - 0.5 * tanh(brake * (ahead(rho) ** 2 - rho ** 2))",
+    "tree_nodes": 15,
+    "feasible": true,
+    "bounds": [
+      [
+        -50.0
+      ],
+      [
+        50.0
+      ]
+    ],
+    "spatial": true,
+    "parameter_count": 1,
+    "parameters": [
+      28.787265777561558
+    ],
+    "train": 6.325492246118321,
+    "validation": 4.898678655583646,
+    "rho_error": 0.22925342251118577,
+    "velocity_error": 0.21311133564074122,
+    "windows": {
+      "64-74": {
+        "rho_error": 0.1752948640991957,
+        "velocity_error": 0.14868762102538705,
+        "error": 2.6418149012872307
+      },
+      "75-85": {
+        "rho_error": 0.1963634463379054,
+        "velocity_error": 0.2395163140928588,
+        "error": 4.796333388716423
+      },
+      "86-96": {
+        "rho_error": 0.18725998843350636,
+        "velocity_error": 0.16692683714564743,
+        "error": 3.1465436113783216
+      },
+      "97-107": {
+        "rho_error": 0.32538489704809154,
+        "velocity_error": 0.27262634354011905,
+        "error": 9.010022720952607
+      }
+    },
+    "seconds": 133.67538687604247,
+    "peak_rss_mib": 639.7421875,
+    "bound_history": [
+      {
+        "limit": 50,
+        "parameters": [
+          28.787265777561558
+        ],
+        "loss": 6.325492246118314,
+        "hit": false
+      }
+    ],
+    "replay_validation": 4.898678655583646,
+    "baseline_windows": {
+      "64-74": 3.345313557658427,
+      "75-85": 6.6527016062257,
+      "86-96": 4.823750529254931,
+      "97-107": 8.60054171678938
+    }
+  },
+  "triangular": {
+    "round": 1,
+    "agent": 2,
+    "attempt": 1,
+    "model": "automodel/adaptive_50_400/meta_1/agent_2/attempt_1/model.py",
+    "baseline": "triangular",
+    "family": "average",
+    "expression": "exp(a * (rho - (2 * ahead(rho) + ahead(rho,2)) / 3))",
+    "tree_nodes": 15,
+    "feasible": true,
+    "bounds": [
+      [
+        -50.0
+      ],
+      [
+        50.0
+      ]
+    ],
+    "spatial": true,
+    "parameter_count": 1,
+    "parameters": [
+      6.225328611814953
+    ],
+    "train": 7.978138508543052,
+    "validation": 5.089177370627931,
+    "rho_error": 0.22157912241939773,
+    "velocity_error": 0.22953483378434783,
+    "windows": {
+      "64-74": {
+        "rho_error": 0.1585472886179671,
+        "velocity_error": 0.19463121404154757,
+        "error": 3.150927610369783
+      },
+      "75-85": {
+        "rho_error": 0.21177348797521026,
+        "velocity_error": 0.2709503596342492,
+        "error": 5.913105379755774
+      },
+      "86-96": {
+        "rho_error": 0.18972959711424053,
+        "velocity_error": 0.23273023766434517,
+        "error": 4.508034177221731
+      },
+      "97-107": {
+        "rho_error": 0.30067699780690615,
+        "velocity_error": 0.21280551988403518,
+        "error": 6.784642315164437
+      }
+    },
+    "seconds": 30.91950222698506,
+    "peak_rss_mib": 596.37890625,
+    "bound_history": [
+      {
+        "limit": 50,
+        "parameters": [
+          6.225328611814953
+        ],
+        "loss": 7.978138508543046,
+        "hit": false
+      }
+    ],
+    "replay_validation": 5.089177370627931,
+    "baseline_windows": {
+      "64-74": 3.649752530210279,
+      "75-85": 6.921306340006838,
+      "86-96": 5.516556260232373,
+      "97-107": 9.01217399235048
+    }
+  },
+  "del_castillo": {
+    "round": 1,
+    "agent": 2,
+    "attempt": 1,
+    "model": "automodel/adaptive_50_400/meta_1/agent_2/attempt_1/del_castillo.py",
+    "baseline": "del_castillo",
+    "family": "average",
+    "expression": "exp(a * (mean_ahead(rho,3) - rho))",
+    "tree_nodes": 8,
+    "feasible": true,
+    "bounds": [
+      [
+        -50.0
+      ],
+      [
+        50.0
+      ]
+    ],
+    "spatial": true,
+    "parameter_count": 1,
+    "parameters": [
+      -3.8488171648700717
+    ],
+    "train": 6.513352399512384,
+    "validation": 4.8216351327012505,
+    "rho_error": 0.2245118418043028,
+    "velocity_error": 0.21453935663104967,
+    "windows": {
+      "64-74": {
+        "rho_error": 0.16427046846059132,
+        "velocity_error": 0.18506677817959727,
+        "error": 3.061724959701919
+      },
+      "75-85": {
+        "rho_error": 0.17643162630565676,
+        "velocity_error": 0.20429817180805043,
+        "error": 3.64329308824853
+      },
+      "86-96": {
+        "rho_error": 0.19449529238806704,
+        "velocity_error": 0.18434207806365885,
+        "error": 3.5905210252973894
+      },
+      "97-107": {
+        "rho_error": 0.325086056469976,
+        "velocity_error": 0.27228493355296546,
+        "error": 8.991001457557163
+      }
+    },
+    "seconds": 16.109120640030596,
+    "peak_rss_mib": 652.734375,
+    "bound_history": [
+      {
+        "limit": 50,
+        "parameters": [
+          -3.8488171648700717
+        ],
+        "loss": 6.51335239951238,
+        "hit": false
+      }
+    ],
+    "replay_validation": 4.8216351327012505,
+    "baseline_windows": {
+      "64-74": 3.617055672047384,
+      "75-85": 5.272043143160503,
+      "86-96": 5.115813525859443,
+      "97-107": 9.936805319719513
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_2/agent_1/attempt_2/model.py",
+  "baseline": "triangular",
+  "family": "pointwise",
+  "expression": "1 + shift * exp(-((maximum(rho - 0.265, 0) / 0.055)**2))",
+  "tree_nodes": 15,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    -0.07553387832222594
+  ],
+  "train": 8.289887303677498,
+  "validation": 10.706149945314145,
+  "rho_error": 0.3535075300509602,
+  "velocity_error": 0.2985890572401346,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.2328982442152408,
+      "velocity_error": 0.18545498460899518,
+      "error": 4.43175717374323
+    },
+    "75-85": {
+      "rho_error": 0.2996666868330325,
+      "velocity_error": 0.21841658168588995,
+      "error": 6.875296317641791
+    },
+    "86-96": {
+      "rho_error": 0.32987213233990065,
+      "velocity_error": 0.21688286474728224,
+      "error": 7.792690035773042
+    },
+    "97-107": {
+      "rho_error": 0.49700398002472823,
+      "velocity_error": 0.47695300494026655,
+      "error": 23.72485625409852
+    }
+  },
+  "seconds": 12.803591173957102,
+  "peak_rss_mib": 644.78515625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 0.594480580999516 s",
+    "Start 161: 8.574923167731656 -> 8.289887303677496, 68 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [-0.07553387832222594]",
+    "train E_data = 8.289887304",
+    "Validation 64-74 E_data = 4.431757174",
+    "Validation 75-85 E_data = 6.875296318",
+    "Validation 86-96 E_data = 7.792690036",
+    "Validation 97-107 E_data = 23.724856254",
+    "triangular (validation)",
+    "E_rho = 0.353508  E_v = 0.298589  E_data = 10.706149945"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -0.07553387832222594
+      ],
+      "loss": 8.289887303677496,
+      "hit": false
+    }
+  ]
+}

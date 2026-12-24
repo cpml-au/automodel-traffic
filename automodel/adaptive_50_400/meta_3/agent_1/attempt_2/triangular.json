@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_3/agent_1/attempt_2/model.py",
+  "baseline": "triangular",
+  "family": "pointwise",
+  "expression": "1 - depth * maximum(1 - ((rho - 0.48) / 0.05) ** 2, 0) ** 2",
+  "tree_nodes": 17,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    -0.30377503774727643
+  ],
+  "train": 8.998881871017462,
+  "validation": 6.310127239525497,
+  "rho_error": 0.24382950338669207,
+  "velocity_error": 0.25835966803800675,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.1715064097863914,
+      "velocity_error": 0.2087596752401861,
+      "error": 3.649752530210279
+    },
+    "75-85": {
+      "rho_error": 0.22551175550137667,
+      "velocity_error": 0.2744342244855389,
+      "error": 6.308484771914593
+    },
+    "86-96": {
+      "rho_error": 0.21327121860254708,
+      "velocity_error": 0.23850430306001313,
+      "error": 5.1184457631179
+    },
+    "97-107": {
+      "rho_error": 0.3347487023662046,
+      "velocity_error": 0.30202619774007433,
+      "error": 10.163825892859215
+    }
+  },
+  "seconds": 15.132032451976556,
+  "peak_rss_mib": 643.140625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 0.3510615400155075 s",
+    "Start 725: 8.999487632094917 -> 8.998881871017455, 129 evaluations, ABNORMAL: ",
+    "Fitted coefficients = [-0.30377503774727643]",
+    "train E_data = 8.998881871",
+    "Validation 64-74 E_data = 3.649752530",
+    "Validation 75-85 E_data = 6.308484772",
+    "Validation 86-96 E_data = 5.118445763",
+    "Validation 97-107 E_data = 10.163825893",
+    "triangular (validation)",
+    "E_rho = 0.243830  E_v = 0.258360  E_data = 6.310127240"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -0.30377503774727643
+      ],
+      "loss": 8.998881871017455,
+      "hit": false
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "model": "automodel/adaptive_50_400/meta_2/agent_1/attempt_1/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "pointwise",
+  "expression": "exp(0.02 * a * exp(-((rho - 0.22) / 0.08) ** 2))",
+  "tree_nodes": 14,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    -1.4181834846165848
+  ],
+  "train": 6.817765508861095,
+  "validation": 7.794414138689456,
+  "rho_error": 0.2762467314767301,
+  "velocity_error": 0.28209222981537874,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.18735302431036333,
+      "velocity_error": 0.20291843262035258,
+      "error": 3.813852300767008
+    },
+    "75-85": {
+      "rho_error": 0.23106700833813482,
+      "velocity_error": 0.24762469726450456,
+      "error": 5.7354976518836605
+    },
+    "86-96": {
+      "rho_error": 0.25786905747347977,
+      "velocity_error": 0.23270001097370271,
+      "error": 6.032287295471109
+    },
+    "97-107": {
+      "rho_error": 0.387633148406416,
+      "velocity_error": 0.40207080021962593,
+      "error": 15.596019306636045
+    }
+  },
+  "seconds": 18.60669450700516,
+  "peak_rss_mib": 815.6796875,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 2 starts from 1025 points in 11.857683736016043 s",
+    "Start 525: 6.817969531675281 -> 6.8177655088610924, 6 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 160: 8.170728386754236 -> 7.79468240514713, 16 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [-1.4181834846165848]",
+    "train E_data = 6.817765509",
+    "Validation 64-74 E_data = 3.813852301",
+    "Validation 75-85 E_data = 5.735497652",
+    "Validation 86-96 E_data = 6.032287295",
+    "Validation 97-107 E_data = 15.596019307",
+    "del_castillo (validation)",
+    "E_rho = 0.276247  E_v = 0.282092  E_data = 7.794414139"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -1.4181834846165848
+      ],
+      "loss": 6.8177655088610924,
+      "hit": false
+    }
+  ]
+}

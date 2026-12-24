@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_5/agent_2/attempt_1/model.py",
+  "baseline": "weidmann",
+  "family": "combination",
+  "expression": "exp(tanh(a * (atan(2 * rho) - (3 * atan(2 * ahead(rho)) + 2 * atan(2 * ahead(rho,2)) + atan(2 * ahead(rho,3))) / 6 - 0.5 * (ahead(rho) - rho) ** 2)))",
+  "tree_nodes": 43,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    1.1325030983060353
+  ],
+  "train": 6.743080239093227,
+  "validation": 5.599566559912272,
+  "rho_error": 0.22424549827646476,
+  "velocity_error": 0.24840549048075708,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.1575675553728678,
+      "velocity_error": 0.1908832474560955,
+      "error": 3.063197433278338
+    },
+    "75-85": {
+      "rho_error": 0.22043793479699614,
+      "velocity_error": 0.2868972217244041,
+      "error": 6.545144946537329
+    },
+    "86-96": {
+      "rho_error": 0.1982850760252488,
+      "velocity_error": 0.24055961271883547,
+      "error": 4.859294932288741
+    },
+    "97-107": {
+      "rho_error": 0.2973327849581251,
+      "velocity_error": 0.2649637589179679,
+      "error": 7.930628927544683
+    }
+  },
+  "seconds": 35.45927796600154,
+  "peak_rss_mib": 644.73046875,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: DE + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 25.0790729970322 s",
+    "Start 1009: 6.743080402120781 -> 6.743080239093224, 4 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [1.1325030983060353]",
+    "train E_data = 6.743080239",
+    "Validation 64-74 E_data = 3.063197433",
+    "Validation 75-85 E_data = 6.545144947",
+    "Validation 86-96 E_data = 4.859294932",
+    "Validation 97-107 E_data = 7.930628928",
+    "weidmann (validation)",
+    "E_rho = 0.224245  E_v = 0.248405  E_data = 5.599566560"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        1.1325030983060353
+      ],
+      "loss": 6.743080239093224,
+      "hit": false
+    }
+  ]
+}

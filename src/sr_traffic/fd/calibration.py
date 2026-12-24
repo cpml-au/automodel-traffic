@@ -1,211 +1,194 @@
-from dctkit.dec import cochain as C
-from sr_traffic.data.data import preprocess_data, build_dataset
-import sr_traffic.fd.diagrams as tf_utils
-from sr_traffic.utils.godunov import godunov_solver
-import jax.numpy as jnp
-from jax import vmap
-import pygmo as pg
-import time
-from functools import partial
-import sr_traffic.utils.flat as tf_flat
-from dctkit.dec.flat import flat
-from dctkit.mesh.simplex import SimplicialComplex
-from jax import jit
-from dctkit import config
-import yaml
+"""Screen with LHS or Weidmann's DE search, then refine by adjoint L-BFGS-B."""
+
 import argparse
-import numpy.typing as npt
-from typing import Callable, Dict, List
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import jax.numpy as jnp
+import numpy as np
+import yaml
+from dctkit import config
+from scipy.optimize import differential_evolution, minimize
+from scipy.stats import qmc
+
+from sr_traffic.data.data import load_dataset
+from sr_traffic.fd import diagrams
+from sr_traffic.fd.adjoint import make_objectives
+from sr_traffic.fd.baselines import BASELINES
+from sr_traffic.fd.feasibility import make_feasibility_check
+from sr_traffic.utils.metrics import observation_errors
+from sr_traffic.utils.simulation import simulate_flux
 
 
-config()
+def select_starts(unit_points, scores):
+    """Keep low-error starts separated in the unit hypercube."""
+    selected = []
+    for index in np.argsort(scores, kind="stable"):
+        if not np.isfinite(scores[index]) or scores[index] >= 1e3:
+            continue
+        if all(
+            np.linalg.norm(unit_points[index] - unit_points[j]) >= 0.15
+            for j in selected
+        ):
+            selected.append(index)
+            if len(selected) == 12:
+                break
+    if not selected:
+        raise ValueError("No valid calibration start within the configured bounds")
+    return selected
 
 
-def relative_squared_error(
-    x: npt.NDArray, x_true: npt.NDArray, idx: npt.NDArray, step: int, task: str
-):
-    x_norm = jnp.sum(x_true**2)
-    if task == "prediction":
-        error = jnp.sum((x[1:-3, idx * step].ravel("F") - x_true[:]) ** 2)
-    elif task == "reconstruction":
-        error = jnp.sum((x[1:-3, ::step][idx].ravel("F") - x_true[:]) ** 2)
-    return error / x_norm * 100
+def screen_lhs(forward, lower, upper, pool):
+    sample = qmc.LatinHypercube(d=len(lower), seed=11).random(1024)
+    points = np.vstack((np.full(len(lower), 0.5), sample))
+    starts = qmc.scale(points, lower, upper)
+    scores = np.array(list(pool.map(lambda x: float(forward(x)), starts)))
+    return points, scores
 
 
-class Calibration:
-    def __init__(
-        self,
-        S: SimplicialComplex,
-        rho: npt.NDArray,
-        v: npt.NDArray,
-        rho_god: npt.NDArray,
-        num_t_points: int,
-        delta_t_refined: float,
-        step: int,
-        train_idx: npt.NDArray,
-        flux: Callable,
-        flux_der: Callable,
-        flats: Dict,
-        bounds: List,
-        task: str,
-    ):
-        self.S = S
-        self.rho = rho
-        self.v = v
-        self.rho_god = rho_god
-        self.num_t_points = num_t_points
-        self.delta_t_refined = delta_t_refined
-        self.step = step
-        self.train_idx = train_idx
-        self.flux = flux
-        self.flux_der = flux_der
-        self.flats = flats
-        self.bounds = bounds
-        self.task = task
+def screen_de(forward, lower, upper, pool):
+    """Keep every DE proposal in evaluation order, including rejected trials."""
+    samples = [np.full((1, len(lower)), 0.5)]
 
-    @partial(jit, static_argnums=(0, 2))
-    def error(self, flux_cal_params, num_t_points):
-        flux = lambda x: self.flux(x, *flux_cal_params)
-        flux_der = lambda x: self.flux_der(x, *flux_cal_params)
-        rho_computed, v_computed, f_computed = godunov_solver(
-            self.rho_god[:, 0],
-            self.S,
-            self.rho_god,
-            flux,
-            flux_der,
-            self.delta_t_refined,
-            0.0,
-            self.flats,
-            num_t_points,
+    def score(unit):
+        value = float(forward(lower + unit * (upper - lower)))
+        return value if np.isfinite(value) and value < 1e3 else 1e3
+
+    losses = [score(samples[0][0])]
+
+    def evaluate_batch(function, points):
+        samples.append(points.copy())
+        values = list(pool.map(function, points))
+        losses.extend(values)
+        return values
+
+    initial = qmc.LatinHypercube(d=len(lower), seed=11).random(64)
+    differential_evolution(
+        score,
+        [(0.0, 1.0)] * len(lower),
+        strategy="best1bin",
+        init=initial,
+        seed=11,
+        maxiter=15,
+        tol=0,
+        atol=0,
+        polish=False,
+        updating="deferred",
+        workers=evaluate_batch,
+    )
+    return np.vstack(samples), np.asarray(losses)
+
+
+def calibrate(forward, adjoint, bounds, *, flux=None, feasible=None):
+    """Rank starts by forward loss and use the adjoint only for refinement."""
+    start = time.perf_counter()
+    lower, upper = np.asarray(bounds, dtype=float)
+    intervals = list(zip(lower, upper, strict=True))
+    if flux is diagrams.Weidmann_flux:
+        method, screen = "DE", screen_de
+    else:
+        method, screen = "LHS", screen_lhs
+    print(f"Calibration started: {method} + adjoint L-BFGS-B", flush=True)
+
+    def screen_loss(x):
+        if feasible is not None and not feasible(x):
+            return 1e3
+        return forward(x)
+
+    def objective(x):
+        if feasible is not None and not feasible(x):
+            return 1e3, np.zeros_like(x)
+        value, gradient = adjoint(x)
+        if not np.isfinite(value) or value >= 1e3 or not np.all(np.isfinite(gradient)):
+            return 1e3, np.zeros_like(x)
+        return float(value), np.asarray(gradient)
+
+    def refine(index):
+        fit = minimize(
+            objective,
+            starts[index],
+            jac=True,
+            method="L-BFGS-B",
+            bounds=intervals,
+            options={"maxiter": 100, "ftol": 1e-9, "maxls": 40},
         )
-
-        rho_error = relative_squared_error(
-            rho_computed, self.rho, self.train_idx, self.step, self.task
+        if not fit.success:
+            # A failed line search can report the loss of a rejected trial.
+            fit.fun, fit.jac = objective(fit.x)
+        print(
+            f"Start {index}: {scores[index]} -> {fit.fun}, "
+            f"{fit.nfev} evaluations, {fit.message}",
+            flush=True,
         )
-        v_error = relative_squared_error(
-            v_computed, self.v, self.train_idx, self.step, self.task
+        return fit
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        unit_points, scores = screen(screen_loss, lower, upper, pool)
+        starts = qmc.scale(unit_points, lower, upper)
+        selected = select_starts(unit_points, scores)
+        elapsed = time.perf_counter() - start
+        print(
+            f"Selected {len(selected)} starts from {len(starts)} points in {elapsed} s",
+            flush=True,
         )
-        total_error = 0.5 * rho_error + 0.5 * v_error
-        return total_error, rho_computed, v_computed, f_computed
-
-    def fitness(self, flux_cal_params):
-        if self.task == "prediction":
-            num_t_points = int(self.train_idx[-1] * self.step + 1)
-        elif self.task == "reconstruction":
-            num_t_points = self.num_t_points
-        total_error = self.error(flux_cal_params, num_t_points)[0]
-        if jnp.isnan(total_error) or total_error >= 1e3:
-            total_error = 1e3
-        return [total_error]
-
-    def get_bounds(self):
-        return self.bounds
+        best = min(pool.map(refine, selected), key=lambda fit: fit.fun)
+    if best.fun >= 1e3:
+        raise ValueError("No valid calibration result from the selected starts")
+    return best
 
 
-if __name__ == "__main__":
+def fit_correction(baseline_key, multiplier, bounds, *, spatial=False, final=False):
+    """Fit on training rows, adding validation only for the selected model."""
+    baseline = BASELINES[baseline_key]
+    data, (train, _, calibration, _) = load_dataset("I80", "prediction")
+    observations = calibration if final else train
+    forward, adjoint = make_objectives(
+        data,
+        observations,
+        baseline.flux,
+        "prediction",
+        multiplier=multiplier,
+        coefficients=baseline.coefficients,
+        spatial=spatial,
+    )
+    feasible = make_feasibility_check(data["S"], baseline, multiplier, spatial)
+    return calibrate(forward, adjoint, bounds, flux=baseline.flux, feasible=feasible)
+
+
+def baseline_bounds(flux, bounds, data):
+    """Keep the Del Castillo power in its domain at all prescribed boundaries."""
+    if flux is not diagrams.del_castillo_flux:
+        return bounds
+    constrained = np.array(bounds, dtype=float)
+    constrained[0, 2] = max(constrained[0, 2], np.max(data["rho_bnd"]))
+    return constrained
+
+
+def main():
     parser = argparse.ArgumentParser()
-
-    parser.add_argument("--config", type=str, required=True)
-
+    parser.add_argument("--config", required=True)
     args = parser.parse_args()
+    with open(args.config) as config_file:
+        settings = yaml.safe_load(config_file)
 
-    yamlfile = args.config
-    with open(yamlfile) as config_file:
-        config_file_data = yaml.safe_load(config_file)
+    config()
+    task = settings["task"]
+    flux = getattr(diagrams, settings["flux"])
+    data_info, (_, _, observations, _) = load_dataset(settings["road_name"], task)
+    forward, adjoint = make_objectives(data_info, observations, flux, task)
+    tic = time.perf_counter()
+    bounds = baseline_bounds(flux, settings["bounds"], data_info)
+    best = calibrate(forward, adjoint, bounds, flux=flux)
+    print(f"Done in {time.perf_counter() - tic} s!")
+    print(f"Calibration E_data = {best.fun}")
+    print(best.x.tolist())
 
-    task = config_file_data["task"]
-    data_info = preprocess_data(config_file_data["road_name"])
-    _, _, X_training, _ = build_dataset(
-        data_info["t_sampled_circ"],
-        data_info["S"],
-        data_info["density"],
-        data_info["v"],
-        data_info["flow"],
-        task,
+    # Compute full-road diagnostics only after selecting the coefficients.
+    rho_computed, v_computed, f_computed = simulate_flux(
+        data_info, lambda rho: flux(rho, *best.x), data_info["num_t_points"]
     )
-
-    rho_godunov = jnp.zeros(
-        (len(data_info["x_sampled"]) - 1, data_info["num_t_points"])
-    )
-    rho_godunov = rho_godunov.at[:, 0].set(data_info["rho_0"])
-    for index in data_info["rho_bnd"].keys():
-        rho_godunov = rho_godunov.at[int(index), :].set(data_info["rho_bnd"][index])
-
-    S = data_info["S"]
-
-    zeros = C.CochainD0(S, jnp.zeros_like(data_info["density"][:, 0]))
-
-    I_linear_left = tf_flat.get_linear_left_interpolation
-    I_linear_right = tf_flat.get_linear_right_interpolation
-    dual_edges = C.CochainD1(S, S.dual_edges_vectors)
-    flat_linear_left_D = partial(
-        flat,
-        weights=None,
-        edges=dual_edges,
-        interp_func=I_linear_left,
-        interp_func_args={"sigma": zeros},
-    )
-    flat_linear_right_D = partial(
-        flat,
-        weights=None,
-        edges=dual_edges,
-        interp_func=I_linear_right,
-        interp_func_args={"sigma": zeros},
-    )
-    def flat_left_wrap(x):
-        return flat_linear_left_D(C.CochainD0(S, x)).coeffs
-
-    flat_left = vmap(flat_left_wrap)
-
-    flats = {
-        "linear_left": flat_linear_left_D,
-        "linear_right": flat_linear_right_D,
-        "linear_left_v": flat_left,
-    }
-
-    flux = getattr(tf_utils, config_file_data["flux"])
-    flux_der = tf_utils.define_flux_der(S, flux)
-
-    if task == "prediction":
-        train_idx = jnp.arange(X_training[0, 0], X_training[-1, 0] + 1, dtype=jnp.int64)
-    elif task == "reconstruction":
-        num_tr = int(X_training.shape[0] / len(data_info["t_sampled_circ"]))
-        train_idx = X_training[:num_tr, 0].astype(jnp.int64)
-
-    calib = Calibration(
-        S,
-        X_training[:, 1],
-        X_training[:, 2],
-        rho_godunov,
-        data_info["num_t_points"],
-        data_info["delta_t_refined"],
-        data_info["step"],
-        train_idx,
-        flux,
-        flux_der,
-        flats,
-        config_file_data["bounds"],
-        task,
-    )
-    algo = pg.algorithm(pg.sea(gen=config_file_data["opt"]["num_gen"]))
-    print("Calibration started")
-    tic = time.time()
-    prob = pg.problem(calib)
-    algo.set_verbosity(1)
-    pop = pg.population(prob, size=config_file_data["opt"]["num_ind"])
-    pop = algo.evolve(pop)
-    toc = time.time()
-    print(f"Done in {toc-tic} s!")
-    best_consts = pop.champion_x
-    print(best_consts)
-    # compute rho, v and f with the best constants
-    _, rho_computed, v_computed, f_computed = calib.error(
-        best_consts, data_info["num_t_points"]
-    )
-
-    rho_computed = rho_computed[:, :: data_info["step"]]
-    v_computed = v_computed[:, :: data_info["step"]]
-    f_computed = f_computed[:, :: data_info["step"]]
+    _, _, error = observation_errors(observations, rho_computed, v_computed, task)
+    np.testing.assert_allclose(error, best.fun, rtol=1e-8, atol=1e-10)
 
     v_computed = v_computed.at[:, 0].set(data_info["v"][:, 0])
     v_computed = v_computed.at[0, :].set(data_info["v"][0, :])
@@ -227,3 +210,7 @@ if __name__ == "__main__":
     f_error = jnp.sqrt(jnp.sum(jnp.square(f_computed - data_info["flow"]))) / f_norm
 
     print(rho_error, v_error, f_error)
+
+
+if __name__ == "__main__":
+    main()

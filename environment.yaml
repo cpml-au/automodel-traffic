@@ -6,17 +6,14 @@ dependencies:
   - python==3.12
   - pip
   - gmsh
-  - yaml
+  - pyyaml
   - numpy
-  - pygmo
   - scipy
   - scikit-learn
   - typeguard
   - matplotlib
   - pip:
-      - git+https://github.com/cpml-au/flex
       - git+https://github.com/cpml-au/dctkit
-      - git+https://github.com/cpml-au/deap
       - pre-commit
       - pytest
       - black

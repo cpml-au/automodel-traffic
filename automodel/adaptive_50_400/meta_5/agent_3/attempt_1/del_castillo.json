@@ -1,0 +1,60 @@
+{
+  "model": "automodel/adaptive_50_400/meta_5/agent_3/attempt_1/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "combination",
+  "expression": "exp((a + b * 100000 * maximum((rho - 0.24) * (0.30 - rho), 0)**2) * (ahead(rho,2)**2 - rho**2) * (1 + tanh(10 * (ahead(rho,2) - rho))))",
+  "tree_nodes": 39,
+  "parameter_count": 2,
+  "spatial": true,
+  "eligible": false,
+  "reason": "Nonfinite validation errors",
+  "feasible": true,
+  "parameters": [
+    -8.629179385243944,
+    156.98031423064324
+  ],
+  "bounds": [
+    [
+      -200.0,
+      -200.0
+    ],
+    [
+      200.0,
+      200.0
+    ]
+  ],
+  "optimizer_loss": 6.167927195990237,
+  "train": 6.1679271953722195,
+  "log": [
+    "Nonfinite validation errors"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -5.990630668910791,
+        50.0
+      ],
+      "loss": 6.2998243624056895,
+      "hit": true
+    },
+    {
+      "limit": 100,
+      "parameters": [
+        -7.271009012121699,
+        100.0
+      ],
+      "loss": 6.193970281027485,
+      "hit": true
+    },
+    {
+      "limit": 200,
+      "parameters": [
+        -8.629179385243944,
+        156.98031423064324
+      ],
+      "loss": 6.167927195990237,
+      "hit": false
+    }
+  ]
+}

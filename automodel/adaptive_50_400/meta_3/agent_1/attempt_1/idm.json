@@ -1,0 +1,75 @@
+{
+  "model": "automodel/adaptive_50_400/meta_3/agent_1/attempt_1/model.py",
+  "baseline": "idm",
+  "family": "pointwise",
+  "expression": "exp(slope * maximum(rho - 0.45, 0))",
+  "tree_nodes": 8,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    4.088431032129216
+  ],
+  "train": 6.795825464755772,
+  "validation": 5.107159453872649,
+  "rho_error": 0.22740548403830843,
+  "velocity_error": 0.22456610364602142,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.17243929848722492,
+      "velocity_error": 0.21071928676352242,
+      "error": 3.7068964738446923
+    },
+    "75-85": {
+      "rho_error": 0.18570210460211584,
+      "velocity_error": 0.21022244115486052,
+      "error": 3.933937320938198
+    },
+    "86-96": {
+      "rho_error": 0.21254808007467546,
+      "velocity_error": 0.2106886963650684,
+      "error": 4.478320655972132
+    },
+    "97-107": {
+      "rho_error": 0.31217903040232753,
+      "velocity_error": 0.2621715474108015,
+      "error": 8.309483364735575
+    }
+  },
+  "seconds": 151.48053651396185,
+  "peak_rss_mib": 970.84765625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 3 starts from 1025 points in 121.56440443504835 s",
+    "Start 535: 6.798222216349748 -> 6.798222216349748, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 883: 6.799074081636962 -> 6.798225446653955, 6 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 437: 6.79590272970411 -> 6.795825464755771, 90 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [4.088431032129216]",
+    "train E_data = 6.795825465",
+    "Validation 64-74 E_data = 3.706896474",
+    "Validation 75-85 E_data = 3.933937321",
+    "Validation 86-96 E_data = 4.478320656",
+    "Validation 97-107 E_data = 8.309483365",
+    "idm (validation)",
+    "E_rho = 0.227405  E_v = 0.224566  E_data = 5.107159454"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        4.088431032129216
+      ],
+      "loss": 6.795825464755771,
+      "hit": false
+    }
+  ]
+}

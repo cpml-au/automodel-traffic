@@ -1,0 +1,74 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_2/attempt_2/model.py",
+  "baseline": "triangular",
+  "family": "average",
+  "expression": "((1 + rho) / sqrt((1 + ahead(rho)) * (1 + ahead(rho,2)))) ** a",
+  "tree_nodes": 17,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    7.703882286853747
+  ],
+  "train": 8.001420600548359,
+  "validation": 5.138641315782534,
+  "rho_error": 0.21988284806345537,
+  "velocity_error": 0.2332902900747352,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.157666449809055,
+      "velocity_error": 0.19835939817853085,
+      "error": 3.21025801205701
+    },
+    "75-85": {
+      "rho_error": 0.21192536930756872,
+      "velocity_error": 0.2755326392895498,
+      "error": 6.041529873500727
+    },
+    "86-96": {
+      "rho_error": 0.18817313977524183,
+      "velocity_error": 0.24067048999731797,
+      "error": 4.666570764421092
+    },
+    "97-107": {
+      "rho_error": 0.29700785411428604,
+      "velocity_error": 0.2109750384700833,
+      "error": 6.636206613151307
+    }
+  },
+  "seconds": 59.29728858801536,
+  "peak_rss_mib": 663.0234375,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 2 starts from 1025 points in 5.2100345470244065 s",
+    "Start 131: 27.6460276680868 -> 8.615495311722531, 37 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 853: 8.006338136276877 -> 8.001420600548359, 57 evaluations, ABNORMAL: ",
+    "Fitted coefficients = [7.703882286853747]",
+    "train E_data = 8.001420601",
+    "Validation 64-74 E_data = 3.210258012",
+    "Validation 75-85 E_data = 6.041529874",
+    "Validation 86-96 E_data = 4.666570764",
+    "Validation 97-107 E_data = 6.636206613",
+    "triangular (validation)",
+    "E_rho = 0.219883  E_v = 0.233290  E_data = 5.138641316"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        7.703882286853747
+      ],
+      "loss": 8.001420600548359,
+      "hit": false
+    }
+  ]
+}

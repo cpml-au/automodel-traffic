@@ -1,0 +1,47 @@
+{
+  "model": "automodel/adaptive_50_400/meta_2/agent_3/attempt_2/model.py",
+  "baseline": "idm",
+  "family": "differential",
+  "expression": "1 + 0.5 * tanh(brake * (1 / (0.3 + ahead(rho)) - 1 / (0.3 + rho) + 0.5 * minimum(0, 1 / (0.3 + ahead(rho,2)) - 2 / (0.3 + ahead(rho)) + 1 / (0.3 + rho))))",
+  "tree_nodes": 44,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "eligible": false,
+  "reason": "training replay mismatch",
+  "parameters": [
+    6.291058579233564
+  ],
+  "optimizer_loss": 6.502208265138047,
+  "train": 6.526591772791554,
+  "seconds": 110.58139843901154,
+  "peak_rss_mib": 606.96484375,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 5 starts from 1025 points in 82.54741686704801 s",
+    "Start 391: 40.16687439051629 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 894: 24.003181294255658 -> 24.003181294255658, 22 evaluations, ABNORMAL: ",
+    "Start 150: 27.793412015961877 -> 27.793412015961877, 34 evaluations, ABNORMAL: ",
+    "Start 357: 52.926914596495564 -> 52.926914596495564, 20 evaluations, ABNORMAL: ",
+    "Start 702: 6.502208265138047 -> 6.502208265138047, 15 evaluations, ABNORMAL: "
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        6.291058579233564
+      ],
+      "loss": 6.502208265138047,
+      "hit": false
+    }
+  ]
+}

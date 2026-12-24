@@ -1,0 +1,52 @@
+{
+  "model": "automodel/adaptive_50_400/meta_5/agent_2/attempt_3/model.py",
+  "baseline": "idm",
+  "family": "combination",
+  "expression": "exp(tanh(a * (atan(2 * rho) - (3 * atan(2 * ahead(rho)) + 2 * atan(2 * ahead(rho,2)) + atan(2 * ahead(rho,3))) / 6 - 0.5 * (ahead(rho,2) - 2 * ahead(rho) + rho) ** 2)))",
+  "tree_nodes": 49,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    0.7489069409882362
+  ],
+  "calibration": 5.936344610145903,
+  "test": 7.104105869801079,
+  "rho_error": 0.2630346572672367,
+  "velocity_error": 0.26999053033824894,
+  "seconds": 103.83128443197347,
+  "peak_rss_mib": 763.140625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 6 starts from 1025 points in 59.20054244494531 s",
+    "Start 13: 75.5383623211021 -> 75.5383623211021, 5 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 424: 220.42143315565363 -> 220.41547239375348, 32 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 767: 5.936491427157594 -> 5.936344610145896, 4 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 366: 600.2916237634265 -> 599.0374444055028, 81 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 916: 392.27628515293725 -> 391.30604331947575, 131 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 164: 98.19380741230763 -> 96.11671981681305, 173 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [0.7489069409882362]",
+    "calibration E_data = 5.936344610",
+    "idm (test)",
+    "E_rho = 0.263035  E_v = 0.269991  E_data = 7.104105870"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        0.7489069409882362
+      ],
+      "loss": 5.936344610145896,
+      "hit": false
+    }
+  ]
+}

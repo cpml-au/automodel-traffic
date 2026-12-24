@@ -1,0 +1,75 @@
+{
+  "model": "automodel/adaptive_50_400/meta_5/agent_3/attempt_1/model.py",
+  "baseline": "weidmann",
+  "family": "combination",
+  "expression": "1.5 - 0.5 * exp(tanh(brake * (1 + 1 / (1 + 16 * rho ** 2)) * (1.5 * (ahead(rho) ** 2 - rho ** 2) - 0.5 * (ahead(rho,2) ** 2 - ahead(rho) ** 2)) / (1 + 16 * (rho ** 2 - behind(rho) ** 2) ** 2)))",
+  "tree_nodes": 58,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    8.186630745450948
+  ],
+  "train": 6.427652755290153,
+  "validation": 4.732789289987513,
+  "rho_error": 0.21922316573859424,
+  "velocity_error": 0.2158633581766463,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16472883463512672,
+      "velocity_error": 0.15868336028873925,
+      "error": 2.615799889638638
+    },
+    "75-85": {
+      "rho_error": 0.20883000504705654,
+      "velocity_error": 0.26387731205490167,
+      "error": 5.662060341263681
+    },
+    "86-96": {
+      "rho_error": 0.1833313339594451,
+      "velocity_error": 0.18697877894309117,
+      "error": 3.4285720893199465
+    },
+    "97-107": {
+      "rho_error": 0.2964443414981208,
+      "velocity_error": 0.2379395914687197,
+      "error": 7.224724839727786
+    }
+  },
+  "seconds": 75.22360300901346,
+  "peak_rss_mib": 673.9296875,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: DE + adjoint L-BFGS-B",
+    "Selected 3 starts from 1025 points in 33.098623020981904 s",
+    "Start 53: 19.413056916680816 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 786: 6.427652755290146 -> 6.427652755290146, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 140: 6.655583062925283 -> 6.645812307246669, 19 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [8.186630745450948]",
+    "train E_data = 6.427652755",
+    "Validation 64-74 E_data = 2.615799890",
+    "Validation 75-85 E_data = 5.662060341",
+    "Validation 86-96 E_data = 3.428572089",
+    "Validation 97-107 E_data = 7.224724840",
+    "weidmann (validation)",
+    "E_rho = 0.219223  E_v = 0.215863  E_data = 4.732789290"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        8.186630745450948
+      ],
+      "loss": 6.427652755290146,
+      "hit": false
+    }
+  ]
+}

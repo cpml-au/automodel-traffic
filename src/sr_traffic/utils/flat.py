@@ -1,85 +1,35 @@
-import jax.numpy as jnp
-from jax import Array
-import dctkit as dt
-import dctkit.dec.cochain as C
-from dctkit.mesh.simplex import SimplicialComplex
-from dctkit.dec.flat import flat
+"""Piecewise-constant reconstruction of cell values on mesh faces."""
+
 from functools import partial
-import numpy.typing as npt
+
+import jax.numpy as jnp
+from dctkit.dec import cochain as C
+from dctkit.dec.flat import flat
+from jax import vmap
 
 
-def get_linear_left_interpolation(
-    c: C.CochainP0 | C.CochainD0, sigma: C.CochainP0 | C.CochainD0
-) -> Array:
-    if c.is_primal:
-        primal_volumes = c.complex.primal_volumes[1].reshape(-1, 1)
-        coeffs = jnp.zeros(
-            (c.complex.num_nodes - 1, c.coeffs.shape[1]), dtype=dt.float_dtype
+def define_flats(mesh):
+    """Pad the missing outer face on each side of the dual mesh."""
+    edges = C.CochainD1(mesh, mesh.dual_edges_vectors)
+
+    def left(c):
+        return (
+            jnp.zeros((mesh.num_nodes, 1), dtype=c.coeffs.dtype).at[:-1].set(c.coeffs)
         )
-        coeffs = c.coeffs[1:] - 1 / 2 * primal_volumes * sigma.coeffs[1:]
-        return coeffs
 
-    dual_volumes = c.complex.dual_volumes[0].reshape(-1, 1)
-    coeffs = jnp.zeros((c.complex.num_nodes, c.coeffs.shape[1]), dtype=dt.float_dtype)
-    coeffs = coeffs.at[:-1].set(c.coeffs - 1 / 2 * dual_volumes[:-1] * sigma.coeffs)
-    return coeffs
+    def right(c):
+        return jnp.zeros((mesh.num_nodes, 1), dtype=c.coeffs.dtype).at[1:].set(c.coeffs)
 
-
-def get_linear_right_interpolation(
-    c: C.CochainP0 | C.CochainD0, sigma: C.CochainP0 | C.CochainD0
-) -> Array:
-    if c.is_primal:
-        primal_volumes = c.complex.primal_volumes[1].reshape(-1, 1)
-        coeffs = jnp.zeros(
-            (c.complex.num_nodes - 1, c.coeffs.shape[1]), dtype=dt.float_dtype
-        )
-        coeffs = c.coeffs[:-1] + 1 / 2 * primal_volumes * sigma.coeffs[:-1]
-        return coeffs
-
-    dual_volumes = c.complex.dual_volumes[0].reshape(-1, 1)
-    coeffs = jnp.zeros((c.complex.num_nodes, c.coeffs.shape[1]), dtype=dt.float_dtype)
-    coeffs = coeffs.at[1:].set(c.coeffs + 1 / 2 * dual_volumes[1:] * sigma.coeffs)
-    return coeffs
-
-
-def define_flats(S: SimplicialComplex, zeros_P: npt.NDArray, zeros_D: npt.NDArray):
-    I_linear_left = get_linear_left_interpolation
-    I_linear_right = get_linear_right_interpolation
-    primal_edges = C.CochainP1(S, S.primal_edges_vectors)
-    dual_edges = C.CochainD1(S, S.dual_edges_vectors)
-    flat_linear_left_D = partial(
-        flat,
-        weights=None,
-        edges=dual_edges,
-        interp_func=I_linear_left,
-        interp_func_args={"sigma": zeros_D},
-    )
-    flat_linear_right_D = partial(
-        flat,
-        weights=None,
-        edges=dual_edges,
-        interp_func=I_linear_right,
-        interp_func_args={"sigma": zeros_D},
-    )
-    flat_linear_left_P = partial(
-        flat,
-        weights=None,
-        edges=primal_edges,
-        interp_func=I_linear_left,
-        interp_func_args={"sigma": zeros_P},
-    )
-    flat_linear_right_P = partial(
-        flat,
-        weights=None,
-        edges=primal_edges,
-        interp_func=I_linear_right,
-        interp_func_args={"sigma": zeros_P},
-    )
-    flats = {
-        "flat_linear_left_D": flat_linear_left_D,
-        "flat_linear_right_D": flat_linear_right_D,
-        "flat_linear_left_P": flat_linear_left_P,
-        "flat_linear_right_P": flat_linear_right_P,
+    return {
+        "linear_left": partial(flat, weights=None, edges=edges, interp_func=left),
+        "linear_right": partial(flat, weights=None, edges=edges, interp_func=right),
     }
 
-    return flats
+
+def primal_values(mesh, flats, field):
+    """Interpolate a space-by-time field onto primal nodes."""
+
+    def project(values):
+        return C.star(flats["linear_left"](C.CochainD0(mesh, values))).coeffs[:, 0]
+
+    return vmap(project)(field.T).T

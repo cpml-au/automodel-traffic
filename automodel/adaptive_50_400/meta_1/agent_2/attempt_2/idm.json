@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_2/attempt_2/model.py",
+  "baseline": "idm",
+  "family": "average",
+  "expression": "((1 + rho) / sqrt((1 + ahead(rho)) * (1 + ahead(rho,2)))) ** a",
+  "tree_nodes": 17,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    2.245112162710473
+  ],
+  "train": 6.486380204084445,
+  "validation": 4.893533550393295,
+  "rho_error": 0.2240628991765313,
+  "velocity_error": 0.21832656324981042,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16372709340704264,
+      "velocity_error": 0.21360936246931658,
+      "error": 3.621776042503317
+    },
+    "75-85": {
+      "rho_error": 0.16585804892834677,
+      "velocity_error": 0.18892046864122147,
+      "error": 3.1599917932968307
+    },
+    "86-96": {
+      "rho_error": 0.19901760806851715,
+      "velocity_error": 0.1945443682324447,
+      "error": 3.8727759766137475
+    },
+    "97-107": {
+      "rho_error": 0.32694536136550323,
+      "velocity_error": 0.26739210621251747,
+      "error": 8.919590389159286
+    }
+  },
+  "seconds": 45.61634917202173,
+  "peak_rss_mib": 677.30078125,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 30.928693577996455 s",
+    "Start 364: 6.4863900720032825 -> 6.486380204084444, 5 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [2.245112162710473]",
+    "train E_data = 6.486380204",
+    "Validation 64-74 E_data = 3.621776043",
+    "Validation 75-85 E_data = 3.159991793",
+    "Validation 86-96 E_data = 3.872775977",
+    "Validation 97-107 E_data = 8.919590389",
+    "idm (validation)",
+    "E_rho = 0.224063  E_v = 0.218327  E_data = 4.893533550"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        2.245112162710473
+      ],
+      "loss": 6.486380204084444,
+      "hit": false
+    }
+  ]
+}

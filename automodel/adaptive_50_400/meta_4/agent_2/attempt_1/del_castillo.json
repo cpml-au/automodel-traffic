@@ -1,0 +1,81 @@
+{
+  "model": "automodel/adaptive_50_400/meta_4/agent_2/attempt_1/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "average",
+  "expression": "exp((a + b * ahead(rho)) * (triangular_ahead(rho * exp(5 * rho),3) / triangular_ahead(exp(5 * rho),3) - rho))",
+  "tree_nodes": 25,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0,
+      -50.0
+    ],
+    [
+      50.0,
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 2,
+  "parameters": [
+    1.8241201524907198,
+    -31.465732395209844
+  ],
+  "train": 6.068667309815143,
+  "validation": 4.719321437162764,
+  "rho_error": 0.22109748857344405,
+  "velocity_error": 0.21331274994657734,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16218916303407357,
+      "velocity_error": 0.18442318567227206,
+      "error": 3.0158618009601317
+    },
+    "75-85": {
+      "rho_error": 0.16956366750097143,
+      "velocity_error": 0.218337921332414,
+      "error": 3.8211642614069703
+    },
+    "86-96": {
+      "rho_error": 0.18458814537421747,
+      "velocity_error": 0.17546436765864262,
+      "error": 3.2430263865270272
+    },
+    "97-107": {
+      "rho_error": 0.32620001909744023,
+      "velocity_error": 0.2637009926715637,
+      "error": 8.797233299756924
+    }
+  },
+  "seconds": 326.33211104403017,
+  "peak_rss_mib": 714.5625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 5 starts from 1025 points in 4.818942835961934 s",
+    "Start 766: 6.202247150598452 -> 6.06866731070373, 10 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 965: 6.086963792727944 -> 6.068667309815141, 11 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 812: 6.588624827839593 -> 6.068667310087473, 16 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 696: 6.959283488590636 -> 6.068667309821847, 26 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 50: 7.668441324153713 -> 6.068667311845062, 92 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [1.8241201524907198, -31.465732395209844]",
+    "train E_data = 6.068667310",
+    "Validation 64-74 E_data = 3.015861801",
+    "Validation 75-85 E_data = 3.821164261",
+    "Validation 86-96 E_data = 3.243026387",
+    "Validation 97-107 E_data = 8.797233300",
+    "del_castillo (validation)",
+    "E_rho = 0.221097  E_v = 0.213313  E_data = 4.719321437"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        1.8241201524907198,
+        -31.465732395209844
+      ],
+      "loss": 6.068667309815141,
+      "hit": false
+    }
+  ]
+}

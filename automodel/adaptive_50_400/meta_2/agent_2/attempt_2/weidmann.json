@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_2/agent_2/attempt_2/model.py",
+  "baseline": "weidmann",
+  "family": "average",
+  "expression": "exp(tanh(a * log((0.5 + rho) / (((0.5 + ahead(rho)) ** 4 * (0.5 + ahead(rho,2))) ** 0.2))))",
+  "tree_nodes": 23,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    1.7810736892105652
+  ],
+  "train": 6.67490278962614,
+  "validation": 5.409780103378235,
+  "rho_error": 0.22585231897188346,
+  "velocity_error": 0.23913663893805004,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16194326054682162,
+      "velocity_error": 0.18060709613694403,
+      "error": 2.942227140577755
+    },
+    "75-85": {
+      "rho_error": 0.2198259185151369,
+      "velocity_error": 0.2769962938193051,
+      "error": 6.252519062032719
+    },
+    "86-96": {
+      "rho_error": 0.19441701166013184,
+      "velocity_error": 0.2200733856610854,
+      "error": 4.311513474959433
+    },
+    "97-107": {
+      "rho_error": 0.30280365161188916,
+      "velocity_error": 0.26639662777401346,
+      "error": 8.132860735943032
+    }
+  },
+  "seconds": 32.87707233597757,
+  "peak_rss_mib": 674.3125,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: DE + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 26.583069565007463 s",
+    "Start 896: 6.674902789626129 -> 6.674902789626129, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [1.7810736892105652]",
+    "train E_data = 6.674902790",
+    "Validation 64-74 E_data = 2.942227141",
+    "Validation 75-85 E_data = 6.252519062",
+    "Validation 86-96 E_data = 4.311513475",
+    "Validation 97-107 E_data = 8.132860736",
+    "weidmann (validation)",
+    "E_rho = 0.225852  E_v = 0.239137  E_data = 5.409780103"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        1.7810736892105652
+      ],
+      "loss": 6.674902789626129,
+      "hit": false
+    }
+  ]
+}

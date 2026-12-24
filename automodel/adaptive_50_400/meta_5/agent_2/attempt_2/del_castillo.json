@@ -1,0 +1,74 @@
+{
+  "model": "automodel/adaptive_50_400/meta_5/agent_2/attempt_2/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "combination",
+  "expression": "exp(slope * (triangular_ahead(rho ** 2,3) - rho ** 2) * (1 + tanh(10 * (ahead(rho,2) - rho))))",
+  "tree_nodes": 23,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    -10.588918782896528
+  ],
+  "train": 6.305360041657715,
+  "validation": 4.756529902619594,
+  "rho_error": 0.22189867730248639,
+  "velocity_error": 0.21422318983667218,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16214140059111123,
+      "velocity_error": 0.18620153775893128,
+      "error": 3.048042322471896
+    },
+    "75-85": {
+      "rho_error": 0.1706573495566696,
+      "velocity_error": 0.21537191286867036,
+      "error": 3.7754495905208727
+    },
+    "86-96": {
+      "rho_error": 0.18629323586589785,
+      "velocity_error": 0.1776025077239202,
+      "error": 3.3123910239606094
+    },
+    "97-107": {
+      "rho_error": 0.3268595378471162,
+      "velocity_error": 0.26639740236884735,
+      "error": 8.890236673524997
+    }
+  },
+  "seconds": 32.96365855401382,
+  "peak_rss_mib": 685.484375,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 2 starts from 1025 points in 9.637559065013193 s",
+    "Start 810: 6.305360294462171 -> 6.305360294353453, 2 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 264: 10.729607692508926 -> 6.3053600416577105, 10 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [-10.588918782896528]",
+    "train E_data = 6.305360042",
+    "Validation 64-74 E_data = 3.048042322",
+    "Validation 75-85 E_data = 3.775449591",
+    "Validation 86-96 E_data = 3.312391024",
+    "Validation 97-107 E_data = 8.890236674",
+    "del_castillo (validation)",
+    "E_rho = 0.221899  E_v = 0.214223  E_data = 4.756529903"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -10.588918782896528
+      ],
+      "loss": 6.3053600416577105,
+      "hit": false
+    }
+  ]
+}

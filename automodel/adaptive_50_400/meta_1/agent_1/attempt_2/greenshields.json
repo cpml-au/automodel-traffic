@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_1/attempt_2/model.py",
+  "baseline": "greenshields",
+  "family": "pointwise",
+  "expression": "1 + amplitude * maximum(rho - 0.265, 0)**2 / (maximum(rho - 0.265, 0)**2 + 0.0064) * tanh(10 * (0.425 - rho))",
+  "tree_nodes": 28,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    -0.048744639629587576
+  ],
+  "train": 6.79626784343689,
+  "validation": 7.072032786706455,
+  "rho_error": 0.23855830703456907,
+  "velocity_error": 0.2907414485052473,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.15299374620746664,
+      "velocity_error": 0.2162942533219034,
+      "error": 3.509514519933722
+    },
+    "75-85": {
+      "rho_error": 0.20810195885060848,
+      "velocity_error": 0.28798904678804305,
+      "error": 6.3122058173673
+    },
+    "86-96": {
+      "rho_error": 0.23131768072494613,
+      "velocity_error": 0.2945946606669727,
+      "error": 7.014694175472845
+    },
+    "97-107": {
+      "rho_error": 0.3277481996117992,
+      "velocity_error": 0.34873406821281927,
+      "error": 11.451716634051953
+    }
+  },
+  "seconds": 6.22096440999303,
+  "peak_rss_mib": 745.78515625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 0.4141031509498134 s",
+    "Start 161: 6.823127950966207 -> 6.796267843436884, 11 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [-0.048744639629587576]",
+    "train E_data = 6.796267843",
+    "Validation 64-74 E_data = 3.509514520",
+    "Validation 75-85 E_data = 6.312205817",
+    "Validation 86-96 E_data = 7.014694175",
+    "Validation 97-107 E_data = 11.451716634",
+    "greenshields (validation)",
+    "E_rho = 0.238558  E_v = 0.290741  E_data = 7.072032787"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -0.048744639629587576
+      ],
+      "loss": 6.796267843436884,
+      "hit": false
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_2/attempt_1/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "average",
+  "expression": "exp(a * (mean_ahead(rho,3) - rho))",
+  "tree_nodes": 8,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    -3.8488171648700717
+  ],
+  "train": 6.513352399512384,
+  "validation": 4.8216351327012505,
+  "rho_error": 0.2245118418043028,
+  "velocity_error": 0.21453935663104967,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16427046846059132,
+      "velocity_error": 0.18506677817959727,
+      "error": 3.061724959701919
+    },
+    "75-85": {
+      "rho_error": 0.17643162630565676,
+      "velocity_error": 0.20429817180805043,
+      "error": 3.64329308824853
+    },
+    "86-96": {
+      "rho_error": 0.19449529238806704,
+      "velocity_error": 0.18434207806365885,
+      "error": 3.5905210252973894
+    },
+    "97-107": {
+      "rho_error": 0.325086056469976,
+      "velocity_error": 0.27228493355296546,
+      "error": 8.991001457557163
+    }
+  },
+  "seconds": 16.109120640030596,
+  "peak_rss_mib": 652.734375,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 5.213993122975808 s",
+    "Start 647: 6.51337990708732 -> 6.51335239951238, 7 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [-3.8488171648700717]",
+    "train E_data = 6.513352400",
+    "Validation 64-74 E_data = 3.061724960",
+    "Validation 75-85 E_data = 3.643293088",
+    "Validation 86-96 E_data = 3.590521025",
+    "Validation 97-107 E_data = 8.991001458",
+    "del_castillo (validation)",
+    "E_rho = 0.224512  E_v = 0.214539  E_data = 4.821635133"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -3.8488171648700717
+      ],
+      "loss": 6.51335239951238,
+      "hit": false
+    }
+  ]
+}

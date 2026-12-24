@@ -1,0 +1,77 @@
+{
+  "model": "automodel/adaptive_50_400/meta_2/agent_2/attempt_3/model.py",
+  "baseline": "triangular",
+  "family": "average",
+  "expression": "exp(tanh(a * ((3 / (0.7 + ahead(rho)) + 2 / (0.7 + ahead(rho,2)) + 1 / (0.7 + ahead(rho,3))) / 6 - 1 / (0.7 + rho))))",
+  "tree_nodes": 34,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    5.581888070482747
+  ],
+  "train": 8.009697507009387,
+  "validation": 5.188063362424419,
+  "rho_error": 0.22057098997718813,
+  "velocity_error": 0.23475456466056535,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.15824408151073976,
+      "velocity_error": 0.1991081861702841,
+      "error": 3.2342629566599084
+    },
+    "75-85": {
+      "rho_error": 0.21295769337990011,
+      "velocity_error": 0.27577565051042124,
+      "error": 6.070159429206678
+    },
+    "86-96": {
+      "rho_error": 0.18853077932657025,
+      "velocity_error": 0.24365121680025956,
+      "error": 4.745488510086551
+    },
+    "97-107": {
+      "rho_error": 0.2977754577222881,
+      "velocity_error": 0.21301790500606427,
+      "error": 6.702342553744539
+    }
+  },
+  "seconds": 49.49566738598514,
+  "peak_rss_mib": 663.44140625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 5 starts from 1025 points in 10.290706539992243 s",
+    "Start 507: 59.93751375096706 -> 59.93751375096706, 8 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 191: 67.34238771193371 -> 67.34238771193371, 4 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 255: 81.95424313611349 -> 81.95424313611349, 14 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 849: 8.01187581250317 -> 8.009697507009383, 28 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 118: 44.701384609247235 -> 44.701384609247235, 32 evaluations, ABNORMAL: ",
+    "Fitted coefficients = [5.581888070482747]",
+    "train E_data = 8.009697507",
+    "Validation 64-74 E_data = 3.234262957",
+    "Validation 75-85 E_data = 6.070159429",
+    "Validation 86-96 E_data = 4.745488510",
+    "Validation 97-107 E_data = 6.702342554",
+    "triangular (validation)",
+    "E_rho = 0.220571  E_v = 0.234755  E_data = 5.188063362"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        5.581888070482747
+      ],
+      "loss": 8.009697507009383,
+      "hit": false
+    }
+  ]
+}

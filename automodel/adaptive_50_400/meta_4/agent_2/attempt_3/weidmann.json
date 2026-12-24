@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_4/agent_2/attempt_3/model.py",
+  "baseline": "weidmann",
+  "family": "average",
+  "expression": "exp(tanh(a * (atan(2 * rho) - (3 * atan(2 * ahead(rho)) / (1 + 4 * ahead(rho) ** 2) + 2 * atan(2 * ahead(rho,2)) / (1 + 4 * ahead(rho,2) ** 2) + atan(2 * ahead(rho,3)) / (1 + 4 * ahead(rho,3) ** 2)) / (3 / (1 + 4 * ahead(rho) ** 2) + 2 / (1 + 4 * ahead(rho,2) ** 2) + 1 / (1 + 4 * ahead(rho,3) ** 2)))))",
+  "tree_nodes": 96,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    1.1236781492419325
+  ],
+  "train": 6.745334598577196,
+  "validation": 5.585820429321629,
+  "rho_error": 0.22510373591289462,
+  "velocity_error": 0.24707229036152634,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.1586693066375956,
+      "velocity_error": 0.189327162136206,
+      "error": 3.051036159570229
+    },
+    "75-85": {
+      "rho_error": 0.22038805892204333,
+      "velocity_error": 0.28450104812276106,
+      "error": 6.475587144918782
+    },
+    "86-96": {
+      "rho_error": 0.19756640107607554,
+      "velocity_error": 0.23631251665905956,
+      "error": 4.743804418194552
+    },
+    "97-107": {
+      "rho_error": 0.29984569276435286,
+      "velocity_error": 0.26748764536464925,
+      "error": 8.072853994602951
+    }
+  },
+  "seconds": 79.61514415801503,
+  "peak_rss_mib": 717.16015625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: DE + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 71.92734276101692 s",
+    "Start 916: 6.745334598577189 -> 6.745334598577189, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [1.1236781492419325]",
+    "train E_data = 6.745334599",
+    "Validation 64-74 E_data = 3.051036160",
+    "Validation 75-85 E_data = 6.475587145",
+    "Validation 86-96 E_data = 4.743804418",
+    "Validation 97-107 E_data = 8.072853995",
+    "weidmann (validation)",
+    "E_rho = 0.225104  E_v = 0.247072  E_data = 5.585820429"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        1.1236781492419325
+      ],
+      "loss": 6.745334598577189,
+      "hit": false
+    }
+  ]
+}

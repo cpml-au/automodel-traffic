@@ -1,0 +1,79 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_3/attempt_3/model.py",
+  "baseline": "idm",
+  "family": "differential",
+  "expression": "1 + 0.5 * tanh(brake * (1 / (0.3 + ahead(rho)) - 1 / (0.3 + rho)))",
+  "tree_nodes": 19,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    0.6645061513142619
+  ],
+  "train": 6.6261821372987875,
+  "validation": 4.9519390043565314,
+  "rho_error": 0.22743492238641252,
+  "velocity_error": 0.21751353099569948,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.17118620593055198,
+      "velocity_error": 0.207290252988215,
+      "error": 3.6136983042407764
+    },
+    "75-85": {
+      "rho_error": 0.17526269113226658,
+      "velocity_error": 0.191688076115841,
+      "error": 3.3730664713958367
+    },
+    "86-96": {
+      "rho_error": 0.20836753844080372,
+      "velocity_error": 0.200470885186382,
+      "error": 4.1802803441645695
+    },
+    "97-107": {
+      "rho_error": 0.3216641363347063,
+      "velocity_error": 0.2633370489478195,
+      "error": 8.640710897624942
+    }
+  },
+  "seconds": 96.11964794603409,
+  "peak_rss_mib": 664.75390625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 7 starts from 1025 points in 82.79891587904422 s",
+    "Start 723: 15.815577402518405 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 879: 26.83596836697409 -> 26.83596836697409, 31 evaluations, ABNORMAL: ",
+    "Start 964: 38.14503319764928 -> 35.54343057903672, 20 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 54: 74.0511315666508 -> 74.0511315666508, 6 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 90: 69.2614586287375 -> 68.79641334028167, 12 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 988: 52.063307368519894 -> 52.063307368519894, 24 evaluations, ABNORMAL: ",
+    "Start 559: 6.6261858060344405 -> 6.626182137298782, 4 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [0.6645061513142619]",
+    "train E_data = 6.626182137",
+    "Validation 64-74 E_data = 3.613698304",
+    "Validation 75-85 E_data = 3.373066471",
+    "Validation 86-96 E_data = 4.180280344",
+    "Validation 97-107 E_data = 8.640710898",
+    "idm (validation)",
+    "E_rho = 0.227435  E_v = 0.217514  E_data = 4.951939004"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        0.6645061513142619
+      ],
+      "loss": 6.626182137298782,
+      "hit": false
+    }
+  ]
+}

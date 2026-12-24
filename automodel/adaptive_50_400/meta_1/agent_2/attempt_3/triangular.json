@@ -1,0 +1,48 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_2/attempt_3/model.py",
+  "baseline": "triangular",
+  "family": "average",
+  "expression": "exp(tanh(a * (rho ** 2 - (ahead(rho) ** 2 + ahead(rho,2) ** 2) / 2)))",
+  "tree_nodes": 20,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "eligible": false,
+  "reason": "training replay mismatch",
+  "parameters": [
+    16.078781752435464
+  ],
+  "optimizer_loss": 7.787744705416314,
+  "train": 7.774050316230513,
+  "seconds": 55.103925689007156,
+  "peak_rss_mib": 604.33203125,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 6 starts from 1025 points in 12.573004269972444 s",
+    "Start 995: 47.762814691133 -> 47.762814691133, 3 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 648: 39.23700533200089 -> 38.4028056118467, 29 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 25: 7.793652074142135 -> 7.787744705416314, 5 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 900: 59.51602069482808 -> 59.51602069482808, 31 evaluations, ABNORMAL: ",
+    "Start 84: 48.918135687079634 -> 48.918135687079634, 8 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 913: 8.657302721668023 -> 8.656581503024656, 47 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        16.078781752435464
+      ],
+      "loss": 7.787744705416314,
+      "hit": false
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_5/agent_2/attempt_2/model.py",
+  "baseline": "weidmann",
+  "family": "combination",
+  "expression": "exp(tanh(a * (atan(2 * rho) - (3 * atan(2 * ahead(rho)) + 2 * atan(2 * ahead(rho,2)) + atan(2 * ahead(rho,3))) / 6) / (1 + 8 * (rho - behind(rho)) ** 2)))",
+  "tree_nodes": 45,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    1.0744710979909708
+  ],
+  "train": 6.757016845681091,
+  "validation": 5.6274743814978425,
+  "rho_error": 0.22456748919609024,
+  "velocity_error": 0.24923669558498154,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.15739185615201004,
+      "velocity_error": 0.19182119961217528,
+      "error": 3.0783784501814506
+    },
+    "75-85": {
+      "rho_error": 0.22048387227950197,
+      "velocity_error": 0.2871634095854919,
+      "error": 6.553798087006436
+    },
+    "86-96": {
+      "rho_error": 0.19905234632500968,
+      "velocity_error": 0.24135549290801447,
+      "error": 4.89371552671811
+    },
+    "97-107": {
+      "rho_error": 0.2978507309366792,
+      "velocity_error": 0.26639266379199217,
+      "error": 7.984005462085372
+    }
+  },
+  "seconds": 34.516674590006005,
+  "peak_rss_mib": 658.6953125,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: DE + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 26.872257173003163 s",
+    "Start 857: 6.757016846131041 -> 6.757016845681081, 2 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [1.0744710979909708]",
+    "train E_data = 6.757016846",
+    "Validation 64-74 E_data = 3.078378450",
+    "Validation 75-85 E_data = 6.553798087",
+    "Validation 86-96 E_data = 4.893715527",
+    "Validation 97-107 E_data = 7.984005462",
+    "weidmann (validation)",
+    "E_rho = 0.224567  E_v = 0.249237  E_data = 5.627474381"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        1.0744710979909708
+      ],
+      "loss": 6.757016845681081,
+      "hit": false
+    }
+  ]
+}

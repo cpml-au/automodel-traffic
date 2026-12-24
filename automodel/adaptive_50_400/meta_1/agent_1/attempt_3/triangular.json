@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_1/attempt_3/model.py",
+  "baseline": "triangular",
+  "family": "pointwise",
+  "expression": "exp(amplitude * (maximum(rho - 0.265, 0) / 0.145)**2 * exp(-((maximum(rho - 0.265, 0) / 0.145)**2)))",
+  "tree_nodes": 24,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    0.20674267902209859
+  ],
+  "train": 8.578753479191745,
+  "validation": 9.578390554922857,
+  "rho_error": 0.3137918917692788,
+  "velocity_error": 0.30512695678735824,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.20055479607647897,
+      "velocity_error": 0.17770418566259497,
+      "error": 3.5900501915642042
+    },
+    "75-85": {
+      "rho_error": 0.2668664315557066,
+      "velocity_error": 0.2351614076526045,
+      "error": 6.325928997021554
+    },
+    "86-96": {
+      "rho_error": 0.2704402736670268,
+      "velocity_error": 0.20213891874423476,
+      "error": 5.699904204609234
+    },
+    "97-107": {
+      "rho_error": 0.4574751853586378,
+      "velocity_error": 0.49464131581481213,
+      "error": 22.697678826496436
+    }
+  },
+  "seconds": 12.778738335997332,
+  "peak_rss_mib": 682.74609375,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 0.7539216949953698 s",
+    "Start 95: 8.58167635810277 -> 8.578753479191741, 56 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [0.20674267902209859]",
+    "train E_data = 8.578753479",
+    "Validation 64-74 E_data = 3.590050192",
+    "Validation 75-85 E_data = 6.325928997",
+    "Validation 86-96 E_data = 5.699904205",
+    "Validation 97-107 E_data = 22.697678826",
+    "triangular (validation)",
+    "E_rho = 0.313792  E_v = 0.305127  E_data = 9.578390555"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        0.20674267902209859
+      ],
+      "loss": 8.578753479191741,
+      "hit": false
+    }
+  ]
+}

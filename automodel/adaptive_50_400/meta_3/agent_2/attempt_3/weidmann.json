@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_3/agent_2/attempt_3/model.py",
+  "baseline": "weidmann",
+  "family": "average",
+  "expression": "exp(tanh(a * (atan(2 * rho) - (3 * atan(2 * ahead(rho)) + 2 * atan(2 * ahead(rho,2)) + atan(2 * ahead(rho,3))) / 6)))",
+  "tree_nodes": 34,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    1.1322313884880189
+  ],
+  "train": 6.741957670026403,
+  "validation": 5.589845860351492,
+  "rho_error": 0.22431087544199646,
+  "velocity_error": 0.2479547304760992,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.1577452691525577,
+      "velocity_error": 0.19058771464780452,
+      "error": 3.060362345734292
+    },
+    "75-85": {
+      "rho_error": 0.22037169077711985,
+      "velocity_error": 0.28631582742677103,
+      "error": 6.527021756552152
+    },
+    "86-96": {
+      "rho_error": 0.19809324814012705,
+      "velocity_error": 0.239615457087228,
+      "error": 4.832825111691358
+    },
+    "97-107": {
+      "rho_error": 0.2976126482049008,
+      "velocity_error": 0.2649720667863488,
+      "error": 7.9391742274281665
+    }
+  },
+  "seconds": 25.442355733015575,
+  "peak_rss_mib": 621.76953125,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: DE + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 18.89052279101452 s",
+    "Start 833: 6.741957671447612 -> 6.7419576700264, 2 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [1.1322313884880189]",
+    "train E_data = 6.741957670",
+    "Validation 64-74 E_data = 3.060362346",
+    "Validation 75-85 E_data = 6.527021757",
+    "Validation 86-96 E_data = 4.832825112",
+    "Validation 97-107 E_data = 7.939174227",
+    "weidmann (validation)",
+    "E_rho = 0.224311  E_v = 0.247955  E_data = 5.589845860"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        1.1322313884880189
+      ],
+      "loss": 6.7419576700264,
+      "hit": false
+    }
+  ]
+}

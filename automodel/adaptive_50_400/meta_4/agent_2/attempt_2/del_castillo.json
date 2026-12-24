@@ -1,0 +1,80 @@
+{
+  "model": "automodel/adaptive_50_400/meta_4/agent_2/attempt_2/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "average",
+  "expression": "exp((a + b * ahead(rho) * (1 + ahead(rho))) * (triangular_ahead(rho * exp(5 * rho),3) / triangular_ahead(exp(5 * rho),3) - rho))",
+  "tree_nodes": 30,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0,
+      -50.0
+    ],
+    [
+      50.0,
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 2,
+  "parameters": [
+    1.7317129312180475,
+    -24.49147966149938
+  ],
+  "train": 6.000713122277094,
+  "validation": 4.716123741532208,
+  "rho_error": 0.21900581668004446,
+  "velocity_error": 0.21531123308120947,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16005692055950388,
+      "velocity_error": 0.18725490423949026,
+      "error": 3.0341308490366004
+    },
+    "75-85": {
+      "rho_error": 0.1687212366837378,
+      "velocity_error": 0.22488864715676304,
+      "error": 3.952087966404447
+    },
+    "86-96": {
+      "rho_error": 0.1827025205882104,
+      "velocity_error": 0.17963203201374192,
+      "error": 3.2823938977335723
+    },
+    "97-107": {
+      "rho_error": 0.3230927210606985,
+      "velocity_error": 0.2598629228202398,
+      "error": 8.59588225295421
+    }
+  },
+  "seconds": 146.12802523898426,
+  "peak_rss_mib": 702.75390625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 4 starts from 1025 points in 3.831105136021506 s",
+    "Start 722: 6.011616396196358 -> 6.000713123230642, 7 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 774: 6.267182224830124 -> 6.00071312282944, 9 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 682: 6.897932207989134 -> 6.000713122277093, 19 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 232: 9.21644747450169 -> 6.064691541665144, 40 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [1.7317129312180475, -24.49147966149938]",
+    "train E_data = 6.000713122",
+    "Validation 64-74 E_data = 3.034130849",
+    "Validation 75-85 E_data = 3.952087966",
+    "Validation 86-96 E_data = 3.282393898",
+    "Validation 97-107 E_data = 8.595882253",
+    "del_castillo (validation)",
+    "E_rho = 0.219006  E_v = 0.215311  E_data = 4.716123742"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        1.7317129312180475,
+        -24.49147966149938
+      ],
+      "loss": 6.000713122277093,
+      "hit": false
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "model": "automodel/adaptive_50_400/meta_2/agent_3/attempt_1/model.py",
+  "baseline": "idm",
+  "family": "differential",
+  "expression": "1 - 0.5 * tanh(brake * (1.5 * (ahead(rho) ** 2 - rho ** 2) - 0.5 * (ahead(rho,2) ** 2 - ahead(rho) ** 2)))",
+  "tree_nodes": 30,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    12.351171219011125
+  ],
+  "train": 6.160375864927295,
+  "validation": 5.079731559577323,
+  "rho_error": 0.2316641180708281,
+  "velocity_error": 0.21892091629173277,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16474721123448507,
+      "velocity_error": 0.20543981636703057,
+      "error": 3.4673580879229644
+    },
+    "75-85": {
+      "rho_error": 0.1640495970487286,
+      "velocity_error": 0.18179880258984196,
+      "error": 2.9981537457475276
+    },
+    "86-96": {
+      "rho_error": 0.19678277744481698,
+      "velocity_error": 0.17656844230348867,
+      "error": 3.494993815818839
+    },
+    "97-107": {
+      "rho_error": 0.34913561692536,
+      "velocity_error": 0.29201495299136226,
+      "error": 10.35842058881996
+    }
+  },
+  "seconds": 287.8979707569815,
+  "peak_rss_mib": 677.5625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 6 starts from 1025 points in 238.53737877402455 s",
+    "Start 765: 11.071212570480682 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 35: 6.160376074573825 -> 6.160376072504305, 2 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 503: 13.298169879393523 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 179: 6.4852515029618685 -> 6.485111556290141, 5 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 862: 6.958064795216509 -> 6.160375864927295, 9 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 255: 11.181342026010071 -> 11.181342026010071, 22 evaluations, ABNORMAL: ",
+    "Fitted coefficients = [12.351171219011125]",
+    "train E_data = 6.160375865",
+    "Validation 64-74 E_data = 3.467358088",
+    "Validation 75-85 E_data = 2.998153746",
+    "Validation 86-96 E_data = 3.494993816",
+    "Validation 97-107 E_data = 10.358420589",
+    "idm (validation)",
+    "E_rho = 0.231664  E_v = 0.218921  E_data = 5.079731560"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        12.351171219011125
+      ],
+      "loss": 6.160375864927295,
+      "hit": false
+    }
+  ]
+}

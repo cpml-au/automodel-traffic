@@ -1,0 +1,78 @@
+{
+  "model": "automodel/adaptive_50_400/meta_4/agent_3/attempt_3/model.py",
+  "baseline": "triangular",
+  "family": "differential",
+  "expression": "1 - 0.5 * tanh(brake * (1.5 * (ahead(rho) ** 2 - rho ** 2) - 0.5 * (ahead(rho,2) ** 2 - ahead(rho) ** 2)) / (1 + 16 * (rho ** 2 - behind(rho) ** 2) ** 2)) / (1 - 0.45 * tanh(brake * (1.5 * (ahead(rho) ** 2 - rho ** 2) - 0.5 * (ahead(rho,2) ** 2 - ahead(rho) ** 2)) / (1 + 16 * (rho ** 2 - behind(rho) ** 2) ** 2)) ** 3)",
+  "tree_nodes": 93,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    15.808497787671048
+  ],
+  "train": 7.751442708572642,
+  "validation": 5.160955365253156,
+  "rho_error": 0.22513958723137026,
+  "velocity_error": 0.2291970191044189,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16560224918444702,
+      "velocity_error": 0.18492891127250327,
+      "error": 3.081140357969053
+    },
+    "75-85": {
+      "rho_error": 0.21539939614534137,
+      "velocity_error": 0.27201427738500034,
+      "error": 6.019433348053081
+    },
+    "86-96": {
+      "rho_error": 0.19240507164847795,
+      "velocity_error": 0.21434631986782257,
+      "error": 4.148202821846741
+    },
+    "97-107": {
+      "rho_error": 0.30316764102401456,
+      "velocity_error": 0.23662265339313823,
+      "error": 7.395044933143749
+    }
+  },
+  "seconds": 146.34619450301398,
+  "peak_rss_mib": 663.05859375,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 6 starts from 1025 points in 31.74857473600423 s",
+    "Start 12: 17.317604099206264 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 566: 18.158956146050713 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 983: 25.410819171285638 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 772: 22.649205580835037 -> 1000.0, 1 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Start 962: 7.754771833552482 -> 7.751442708572635, 54 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 1020: 8.445991328926738 -> 8.44467486948024, 63 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [15.808497787671048]",
+    "train E_data = 7.751442709",
+    "Validation 64-74 E_data = 3.081140358",
+    "Validation 75-85 E_data = 6.019433348",
+    "Validation 86-96 E_data = 4.148202822",
+    "Validation 97-107 E_data = 7.395044933",
+    "triangular (validation)",
+    "E_rho = 0.225140  E_v = 0.229197  E_data = 5.160955365"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        15.808497787671048
+      ],
+      "loss": 7.751442708572635,
+      "hit": false
+    }
+  ]
+}

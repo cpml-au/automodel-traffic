@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_4/agent_1/attempt_3/model.py",
+  "baseline": "greenshields",
+  "family": "pointwise",
+  "expression": "1 + scale * (rho - 0.27) ** 2 * (0.43 - rho) / (0.05 + (rho - 0.43) ** 2)",
+  "tree_nodes": 21,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    2.432269258465709
+  ],
+  "train": 6.6795328347214005,
+  "validation": 7.0453618584413515,
+  "rho_error": 0.24004221450476954,
+  "velocity_error": 0.28859482397380803,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.15968522193924106,
+      "velocity_error": 0.20506557145339696,
+      "error": 3.3775629350646463
+    },
+    "75-85": {
+      "rho_error": 0.22932246787426322,
+      "velocity_error": 0.3168309670755908,
+      "error": 7.648532798499828
+    },
+    "86-96": {
+      "rho_error": 0.22701370434663218,
+      "velocity_error": 0.2784900875404742,
+      "error": 6.4545975409740555
+    },
+    "97-107": {
+      "rho_error": 0.31758097020839876,
+      "velocity_error": 0.33638877886461915,
+      "error": 10.700754159226875
+    }
+  },
+  "seconds": 4.826415952004027,
+  "peak_rss_mib": 730.91015625,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 0.5998517069965601 s",
+    "Start 147: 6.679558698684458 -> 6.679532834721397, 5 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [2.432269258465709]",
+    "train E_data = 6.679532835",
+    "Validation 64-74 E_data = 3.377562935",
+    "Validation 75-85 E_data = 7.648532798",
+    "Validation 86-96 E_data = 6.454597541",
+    "Validation 97-107 E_data = 10.700754159",
+    "greenshields (validation)",
+    "E_rho = 0.240042  E_v = 0.288595  E_data = 7.045361858"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        2.432269258465709
+      ],
+      "loss": 6.679532834721397,
+      "hit": false
+    }
+  ]
+}

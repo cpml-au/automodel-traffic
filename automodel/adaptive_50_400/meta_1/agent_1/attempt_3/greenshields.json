@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_1/agent_1/attempt_3/model.py",
+  "baseline": "greenshields",
+  "family": "pointwise",
+  "expression": "exp(amplitude * (maximum(rho - 0.265, 0) / 0.145)**2 * exp(-((maximum(rho - 0.265, 0) / 0.145)**2)))",
+  "tree_nodes": 24,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": false,
+  "parameter_count": 1,
+  "parameters": [
+    -0.0833919604738545
+  ],
+  "train": 6.694847054230266,
+  "validation": 7.4640508506515255,
+  "rho_error": 0.24079998076225007,
+  "velocity_error": 0.30215291869834804,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.15823515657494788,
+      "velocity_error": 0.22752491911665088,
+      "error": 3.8402976797668393
+    },
+    "75-85": {
+      "rho_error": 0.2108753616626599,
+      "velocity_error": 0.30364803677548313,
+      "error": 6.833527419698138
+    },
+    "86-96": {
+      "rho_error": 0.24533876125126,
+      "velocity_error": 0.32708215528967777,
+      "error": 8.358692204062182
+    },
+    "97-107": {
+      "rho_error": 0.3197508909064076,
+      "velocity_error": 0.33798386018586374,
+      "error": 10.823686099078945
+    }
+  },
+  "seconds": 6.4326628660201095,
+  "peak_rss_mib": 697.1875,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 1.0203272420330904 s",
+    "Start 161: 6.782602222986089 -> 6.694847054230261, 10 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [-0.0833919604738545]",
+    "train E_data = 6.694847054",
+    "Validation 64-74 E_data = 3.840297680",
+    "Validation 75-85 E_data = 6.833527420",
+    "Validation 86-96 E_data = 8.358692204",
+    "Validation 97-107 E_data = 10.823686099",
+    "greenshields (validation)",
+    "E_rho = 0.240800  E_v = 0.302153  E_data = 7.464050851"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -0.0833919604738545
+      ],
+      "loss": 6.694847054230261,
+      "hit": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "model": "automodel/adaptive_50_400/meta_3/agent_2/attempt_2/model.py",
+  "baseline": "idm",
+  "family": "average",
+  "expression": "exp(tanh(a * (sqrt(rho ** 2 + 0.09) - (4 * sqrt(ahead(rho) ** 2 + 0.09) + 2 * sqrt(ahead(rho,2) ** 2 + 0.09) + sqrt(ahead(rho,3) ** 2 + 0.09)) / 7)))",
+  "tree_nodes": 42,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    7.23278404542082
+  ],
+  "train": 6.226700995639342,
+  "validation": 5.123454046785044,
+  "rho_error": 0.23267402309538948,
+  "velocity_error": 0.21984512710612228,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.1657124109244378,
+      "velocity_error": 0.21007943172783347,
+      "error": 3.5796985384739592
+    },
+    "75-85": {
+      "rho_error": 0.16543007616764416,
+      "velocity_error": 0.1863229656563553,
+      "error": 3.1041678815905955
+    },
+    "86-96": {
+      "rho_error": 0.19781387383985624,
+      "velocity_error": 0.17812611510347745,
+      "error": 3.5429620782693934
+    },
+    "97-107": {
+      "rho_error": 0.3501296362418104,
+      "velocity_error": 0.2876612445243573,
+      "error": 10.26698768880623
+    }
+  },
+  "seconds": 97.01421018404653,
+  "peak_rss_mib": 716.13671875,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 5 starts from 1025 points in 69.17009952903027 s",
+    "Start 519: 45.03175882902839 -> 44.65443439171995, 27 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 403: 6.226705245397766 -> 6.226705242807685, 2 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 824: 146.26981247659404 -> 146.1585028592042, 74 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 651: 75.03784376919289 -> 74.99940978839817, 58 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 501: 158.46884111566263 -> 6.226700995639337, 10 evaluations, CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "Fitted coefficients = [7.23278404542082]",
+    "train E_data = 6.226700996",
+    "Validation 64-74 E_data = 3.579698538",
+    "Validation 75-85 E_data = 3.104167882",
+    "Validation 86-96 E_data = 3.542962078",
+    "Validation 97-107 E_data = 10.266987689",
+    "idm (validation)",
+    "E_rho = 0.232674  E_v = 0.219845  E_data = 5.123454047"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        7.23278404542082
+      ],
+      "loss": 6.226700995639337,
+      "hit": false
+    }
+  ]
+}

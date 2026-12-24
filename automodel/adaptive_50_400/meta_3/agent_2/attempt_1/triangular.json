@@ -1,0 +1,77 @@
+{
+  "model": "automodel/adaptive_50_400/meta_3/agent_2/attempt_1/model.py",
+  "baseline": "triangular",
+  "family": "average",
+  "expression": "exp(tanh(a * ((rho + 0.15) ** 2 - (4 * (ahead(rho) + 0.15) ** 2 + 2 * (ahead(rho,2) + 0.15) ** 2 + (ahead(rho,3) + 0.15) ** 2) / 7)))",
+  "tree_nodes": 38,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    8.756054166709896
+  ],
+  "train": 7.849305497625882,
+  "validation": 5.00639295089403,
+  "rho_error": 0.21886780083186236,
+  "velocity_error": 0.2285273392329785,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.16051393163199687,
+      "velocity_error": 0.19543269581296113,
+      "error": 3.197933042034138
+    },
+    "75-85": {
+      "rho_error": 0.2054752803807145,
+      "velocity_error": 0.27417033660707874,
+      "error": 5.869473216138604
+    },
+    "86-96": {
+      "rho_error": 0.1856698847600059,
+      "velocity_error": 0.22931309192007288,
+      "error": 4.352890011636883
+    },
+    "97-107": {
+      "rho_error": 0.29858723643453783,
+      "velocity_error": 0.20724664753311528,
+      "error": 6.605275533766496
+    }
+  },
+  "seconds": 105.53012856194982,
+  "peak_rss_mib": 622.9609375,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 5 starts from 1025 points in 11.77090873697307 s",
+    "Start 703: 49.099470603005905 -> 49.099470603005905, 5 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 653: 79.58240368324513 -> 79.58240368324518, 5 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 499: 10.009929674769177 -> 10.009929674769177, 3 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 621: 56.40190217869714 -> 56.40190217869714, 13 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Start 50: 7.852390640684102 -> 7.849305497625843, 111 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [8.756054166709896]",
+    "train E_data = 7.849305498",
+    "Validation 64-74 E_data = 3.197933042",
+    "Validation 75-85 E_data = 5.869473216",
+    "Validation 86-96 E_data = 4.352890012",
+    "Validation 97-107 E_data = 6.605275534",
+    "triangular (validation)",
+    "E_rho = 0.218868  E_v = 0.228527  E_data = 5.006392951"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        8.756054166709896
+      ],
+      "loss": 7.849305497625843,
+      "hit": false
+    }
+  ]
+}

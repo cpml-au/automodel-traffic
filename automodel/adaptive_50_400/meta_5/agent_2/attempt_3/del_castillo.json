@@ -1,0 +1,73 @@
+{
+  "model": "automodel/adaptive_50_400/meta_5/agent_2/attempt_3/del_castillo.py",
+  "baseline": "del_castillo",
+  "family": "combination",
+  "expression": "exp(slope * (ahead(rho,2) ** 2 - rho ** 2) * (1 + tanh(10 * (mean_ahead(rho,3) - rho))))",
+  "tree_nodes": 23,
+  "feasible": true,
+  "bounds": [
+    [
+      -50.0
+    ],
+    [
+      50.0
+    ]
+  ],
+  "spatial": true,
+  "parameter_count": 1,
+  "parameters": [
+    -8.27588991257539
+  ],
+  "train": 6.326243631117501,
+  "validation": 4.738128955847814,
+  "rho_error": 0.21667924534790892,
+  "velocity_error": 0.21866111623335543,
+  "windows": {
+    "64-74": {
+      "rho_error": 0.15717029996659002,
+      "velocity_error": 0.1945591620462972,
+      "error": 3.1277885363872606
+    },
+    "75-85": {
+      "rho_error": 0.17101785951721468,
+      "velocity_error": 0.22470019390083407,
+      "error": 3.98686427064611
+    },
+    "86-96": {
+      "rho_error": 0.1831648006658337,
+      "velocity_error": 0.1910268251735846,
+      "error": 3.502029606942693
+    },
+    "97-107": {
+      "rho_error": 0.31670274042035845,
+      "velocity_error": 0.2577131009447111,
+      "error": 8.33583340941519
+    }
+  },
+  "seconds": 16.283788724045735,
+  "peak_rss_mib": 658.046875,
+  "log": [
+    "Symmetric bound 50",
+    "Calibration started: LHS + adjoint L-BFGS-B",
+    "Selected 1 starts from 1025 points in 9.387903879978694 s",
+    "Start 344: 6.3262436371142154 -> 6.326243631117497, 2 evaluations, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "Fitted coefficients = [-8.27588991257539]",
+    "train E_data = 6.326243631",
+    "Validation 64-74 E_data = 3.127788536",
+    "Validation 75-85 E_data = 3.986864271",
+    "Validation 86-96 E_data = 3.502029607",
+    "Validation 97-107 E_data = 8.335833409",
+    "del_castillo (validation)",
+    "E_rho = 0.216679  E_v = 0.218661  E_data = 4.738128956"
+  ],
+  "bound_history": [
+    {
+      "limit": 50,
+      "parameters": [
+        -8.27588991257539
+      ],
+      "loss": 6.326243631117497,
+      "hit": false
+    }
+  ]
+}
