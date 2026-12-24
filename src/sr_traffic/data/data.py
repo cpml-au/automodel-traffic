@@ -89,9 +89,9 @@ def preprocess_data(road_name: str):
 
 
 def load_dataset(road_name: str, task: str):
-    """Prepare a road and its training, validation, calibration and test rows."""
+    """Return road data and (index, density, velocity) rows for each split."""
     data = preprocess_data(road_name)
-    fields = (data["density"][1:-3], data["vP0"][1:-4], data["fP0"][1:-4])
+    fields = (data["density"][1:-3], data["vP0"][1:-4])
     cells, times = fields[0].shape
 
     if task == "prediction":
@@ -124,8 +124,8 @@ def load_dataset(road_name: str, task: str):
             )
 
         splits = (
-            np.empty((0, 4)),
-            np.empty((0, 4)),
+            np.empty((0, 3)),
+            np.empty((0, 3)),
             spatial_rows(calibration),
             spatial_rows(test),
         )

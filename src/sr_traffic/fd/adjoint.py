@@ -104,7 +104,6 @@ def make_objectives(
                 flux,
                 speed,
                 data["delta_t_refined"],
-                0.0,
                 flats,
                 state,
                 t,

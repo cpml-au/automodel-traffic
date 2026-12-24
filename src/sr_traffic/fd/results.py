@@ -32,9 +32,11 @@ def plot_diagrams(
     if name_diagram == "velocity":
         diagram = v
         diagram_idx = "v"
+        ylabel = r"$V(\rho)$ (ft/s)"
     elif name_diagram == "flux":
         diagram = f
         diagram_idx = "f"
+        ylabel = r"$\rho\,V(\rho)$ (veh/s)"
     if task == "prediction":
         train_idx_slice = (slice(None), train_idx)
         test_idx_slice = (slice(None), test_idx)
@@ -76,8 +78,9 @@ def plot_diagrams(
             zorder=0,
         )
         axes[i].set_xlabel(r"$\rho$ (veh/ft)")
-        axes[i].set_ylabel(r"$\rho\,V(\rho)$ (veh/s)")
-        axes[i].set_yticks([0, 1, 2, 3])
+        axes[i].set_ylabel(ylabel)
+        if name_diagram == "flux":
+            axes[i].set_yticks([0, 1, 2, 3])
         axes[i].set_title(name)
 
     handles, labels = axes[i].get_legend_handles_labels()
@@ -137,14 +140,11 @@ def rho_v_plot(
 
     cmap = "rainbow"
 
+    measured = axes[0, 0]
+    measured.set_title("Data")
     if task == "prediction":
-        rect_0_train = make_rect((2.5, 10), 535.0, 1500.0, "red")
-        rect_1_train = make_rect((2.5, 10), 535.0, 1500.0, "red")
-        rect_0_test = make_rect((542.5, 10), 355, 1500.0, "#FF7F50")
-        rect_1_test = make_rect((542.5, 10), 355, 1500.0, "#FF7F50")
-
-        rect_train = [rect_0_train, rect_1_train]
-        rect_test = [rect_0_test, rect_1_test]
+        measured.add_patch(make_rect((2.5, 10), 535.0, 1500.0, "red"))
+        measured.add_patch(make_rect((542.5, 10), 355, 1500.0, "#FF7F50"))
     elif task == "reconstruction":
         if road_name == "I80":
             x_idx = [
@@ -192,6 +192,10 @@ def rho_v_plot(
                 60.0,
             ]
             t_start_end = [2.5, 2695]
+        for position, height in zip(x_idx, x_magn, strict=True):
+            measured.add_patch(
+                make_rect((t_start_end[0], position), t_start_end[1], height, "#FF00FF")
+            )
 
     for i, data_entry in enumerate(data_list):
         vmin = np.min(data_entry.T)
@@ -211,22 +215,7 @@ def rho_v_plot(
                 cmap=cmap,
                 norm=norm,
             )
-            # Title
             if i == 0:
-                if task == "prediction":
-                    axes[i, 0].add_patch(rect_train[i])
-                    axes[i, 0].add_patch(rect_test[i])
-                elif task == "reconstruction":
-                    for k in range(len(x_idx)):
-                        rect = make_rect(
-                            (t_start_end[0], x_idx[k]),
-                            t_start_end[1],
-                            x_magn[k],
-                            "#FF00FF",
-                        )
-                        axes[i, 0].add_patch(rect)
-
-                axes[i, 0].set_title("Data")
                 axes[i, j + 1].set_title(models_names[j])
 
         # Add one colorbar per row

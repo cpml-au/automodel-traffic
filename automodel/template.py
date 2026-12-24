@@ -24,18 +24,9 @@ SPATIAL = False  # Set True when the multiplier couples neighboring densities.
 class FitMismatch(AssertionError):
     """The full simulation did not reproduce the optimized training loss."""
 
-    def __init__(self, fit, score):
-        super().__init__(f"Optimizer loss {fit.fun} differs from replay {score}")
-        self.fit = fit
-        self.score = float(score)
-
 
 class NonfiniteScore(ValueError):
     """The fitted parameters produced nonfinite errors when scored."""
-
-    def __init__(self, split, fit_score):
-        super().__init__(f"Nonfinite {split} errors")
-        self.fit_score = fit_score
 
 
 def multiplier(rho, parameters):
@@ -85,7 +76,9 @@ def main(argv=None):
             args.baseline, multiplier, parameters, fit_split, spatial=SPATIAL
         )
         if not np.isclose(fit_score, fit.fun, rtol=1e-8, atol=1e-10):
-            raise FitMismatch(fit, fit_score)
+            raise FitMismatch(
+                f"Optimizer loss {fit.fun} differs from replay {fit_score}"
+            )
         print(f"Fitted coefficients = {parameters}")
         print(f"{fit_split} E_data = {fit_score:.9f}")
 
@@ -94,7 +87,7 @@ def main(argv=None):
         args.baseline, multiplier, parameters, split, spatial=SPATIAL
     )
     if not np.all(np.isfinite(errors)):
-        raise NonfiniteScore(split, fit_score)
+        raise NonfiniteScore(f"Nonfinite {split} errors")
     windows = {}
     if args.final:
         rho, velocity, score = errors

@@ -40,15 +40,12 @@ def update_rho(
     flux: Callable,
     flux_der: Callable,
     delta_t: float,
-    k: float,
     rho_t_coeffs: npt.NDArray,
     flats: Dict,
 ):
     rho_t = C.CochainD0(S, rho_t_coeffs)
     flux = compute_flux(S, flux, flux_der, rho_t_coeffs, flats)
-    rho_tp1_no_diff = C.sub(rho_t, C.scalar_mul(C.star(C.coboundary(flux)), delta_t))
-    rho_tp1_pred = C.sub(rho_tp1_no_diff, C.scalar_mul(C.laplacian(rho_t), k * delta_t))
-    return rho_tp1_pred.coeffs
+    return C.sub(rho_t, C.scalar_mul(C.star(C.coboundary(flux)), delta_t)).coeffs
 
 
 def body_fun(
@@ -57,7 +54,6 @@ def body_fun(
     flux: Callable,
     flux_der: Callable,
     delta_t: float,
-    k: float,
     flats: Dict,
     rho_t_check: Tuple,
     t: float,
@@ -65,7 +61,7 @@ def body_fun(
     rho_t, check = rho_t_check
 
     def compute_step(rho_t):
-        rho_tp1 = update_rho(S, flux, flux_der, delta_t, k, rho_t, flats)
+        rho_tp1 = update_rho(S, flux, flux_der, delta_t, rho_t, flats)
         rho_tp1 = rho_tp1.at[0].set(rho[0, t + 1])
         rho_tp1 = rho_tp1.at[-3:].set(rho[-3:, t + 1].reshape(-1, 1))
         nan_check = jnp.sum(jnp.abs(rho_tp1) > 1) > 0
@@ -99,12 +95,11 @@ def godunov_solver(
     flux: Callable,
     flux_der: Callable,
     delta_t: float,
-    k: float,
     flats: Dict,
     num_t_points: int,
 ):
     single_iteration = partial(
-        body_fun, S, rho_bnd_array, flux, flux_der, delta_t, k, flats
+        body_fun, S, rho_bnd_array, flux, flux_der, delta_t, flats
     )
     jitted_iteration = jit(single_iteration)
     rho_v_f = main_loop(rho_0, jitted_iteration, num_t_points)

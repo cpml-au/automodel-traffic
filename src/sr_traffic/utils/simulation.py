@@ -15,7 +15,6 @@ def simulate_flux(data, flux, steps):
         flux,
         define_flux_der(data["S"], flux),
         data["delta_t_refined"],
-        0.0,
         data["flats"],
         steps,
     )
